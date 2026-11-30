@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Psicólogo em Natal e online | Lucas Santos · Psicanálise</title>
   <meta name="description" content="Lucas Santos, psicólogo clínico com orientação psicanalítica em Natal/RN. Atendimento presencial e online para adultos, idosos e brasileiros no exterior.">
   <meta name="author" content="Lucas Santos">
@@ -10,13 +10,10 @@
   <link rel="canonical" href="https://psicologo-lucas.com/">
   <meta name="theme-color" content="#0F1713">
 
-  <!-- Ícones -->
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- Prévia ao compartilhar (WhatsApp, Instagram, Facebook, LinkedIn, X).
-       As URLs precisam ser absolutas e em https. -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Lucas Santos · Psicólogo clínico">
@@ -28,15 +25,12 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Lucas Santos, psicólogo clínico, lendo um livro em uma poltrona, ao lado do texto: O primeiro passo pode ser só uma mensagem.">
+  <meta property="og:image:alt" content="Lucas Santos, psicólogo clínico, lendo um livro em uma poltrona.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Lucas Santos · Psicólogo clínico em Natal e online">
   <meta name="twitter:description" content="Psicanálise para adultos e idosos, presencial em Natal/RN e online, inclusive para brasileiros no exterior.">
   <meta name="twitter:image" content="https://psicologo-lucas.com/assets/og-image.jpg">
-  <meta name="twitter:image:alt" content="Lucas Santos, psicólogo clínico, lendo um livro em uma poltrona.">
 
-  <!-- Dados estruturados (Google): quem é, o que faz, onde atende e as dúvidas frequentes.
-       Ao mudar telefone, e-mail ou o FAQ na página, atualize aqui também. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -114,396 +108,342 @@
   }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-  <!-- ============ NAVBAR ============ -->
-  <nav class="navbar dark-bg" id="navbar" aria-label="Navegação principal">
-    <div class="navbar-inner">
-      <a href="#inicio" class="navbar-logo">Lucas Santos</a>
-      <div class="navbar-links">
-        <a href="#inicio" class="navbar-link">Início</a>
-        <a href="#sobre" class="navbar-link">Sobre</a>
-        <a href="#psicanalise" class="navbar-link">Psicanálise</a>
-        <a href="#comecar" class="navbar-link">Por onde começar</a>
-        <a href="#duvidas" class="navbar-link">Dúvidas</a>
-        <a href="#contato" class="navbar-link">Contato</a>
-      </div>
-      <button class="navbar-toggle" id="navToggle" aria-label="Abrir menu" aria-controls="mobileMenu" aria-expanded="false">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
-    </div>
-  </nav>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- ============ MOBILE MENU ============ -->
-  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-    <div class="mobile-menu-header">
-      <span class="mobile-menu-logo">Lucas Santos</span>
-      <button class="mobile-close" id="mobileClose" aria-label="Fechar menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
+  <!-- Abertura: uma fresta de luz que se abre como um olho (só CSS, some sozinha) -->
+  <div class="intro" aria-hidden="true">
+    <span class="intro-line"></span>
+    <span class="intro-lid intro-lid--top"></span>
+    <span class="intro-lid intro-lid--bottom"></span>
+  </div>
+
+  <!-- Grão de filme sobre a página inteira -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Cursor personalizado (só em telas com mouse) -->
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><span class="cursor-label"></span></span></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav" data-theme="dark">
+    <a href="#inicio" class="nav-logo" aria-label="Lucas Santos, voltar ao início">
+      <span class="nav-logo-mark" aria-hidden="true">L</span><span class="nav-logo-text">Lucas Santos</span>
+    </a>
+
+    <!-- O relógio: a rolagem atravessa a noite, de 00:00 ao amanhecer -->
+    <div class="clock" aria-hidden="true">
+      <svg class="clock-orb" viewBox="0 0 24 24"><defs><mask id="moonMask"><rect width="24" height="24" fill="#fff"/><circle class="clock-shadow" cx="7" cy="8" r="8" fill="#000"/></mask></defs><circle cx="12" cy="12" r="7" fill="currentColor" mask="url(#moonMask)"/></svg>
+      <span class="clock-time">00:00</span>
+      <span class="clock-sep"></span>
+      <span class="clock-chapter">Noite</span>
     </div>
-    <div class="mobile-menu-links">
-      <a href="#inicio" class="mobile-link">Início</a>
-      <a href="#sobre" class="mobile-link">Sobre</a>
-      <a href="#psicanalise" class="mobile-link">Psicanálise</a>
-      <a href="#comecar" class="mobile-link">Por onde começar</a>
-      <a href="#duvidas" class="mobile-link">Dúvidas</a>
-      <a href="#contato" class="mobile-link">Contato</a>
+
+    <button class="nav-toggle" id="menuToggle" aria-controls="menu" aria-expanded="false" data-cursor="Menu">
+      <span class="nav-toggle-text">Menu</span>
+      <span class="nav-toggle-lines" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </header>
+
+  <!-- ============ MENU ============ -->
+  <div class="menu" id="menu" aria-hidden="true" data-theme="dark">
+    <nav class="menu-links" aria-label="Menu">
+      <a href="#inicio" class="menu-link"><span class="menu-idx">00</span><span class="menu-word">Início</span></a>
+      <a href="#sobre" class="menu-link"><span class="menu-idx">01</span><span class="menu-word">Sobre</span></a>
+      <a href="#psicanalise" class="menu-link"><span class="menu-idx">02</span><span class="menu-word">Psicanálise</span></a>
+      <a href="#comecar" class="menu-link"><span class="menu-idx">03</span><span class="menu-word">Por onde começar</span></a>
+      <a href="#duvidas" class="menu-link"><span class="menu-idx">04</span><span class="menu-word">Dúvidas</span></a>
+      <a href="#contato" class="menu-link"><span class="menu-idx">05</span><span class="menu-word">Contato</span></a>
+    </nav>
+    <nav class="menu-topics" aria-label="Temas de atendimento">
+      <span class="menu-topics-label">Temas</span>
+      <a href="paginas/psicologo-relacionamentos-natal/">Relacionamentos</a>
+      <a href="paginas/psicologo-depressao-natal/">Depressão e autoestima</a>
+      <a href="paginas/psicologo-brasileiro-no-exterior/">Viver fora do Brasil</a>
+      <a href="paginas/psicologo-luto-natal/">Luto e perdas</a>
+      <a href="paginas/psicologo-lgbt-natal/">LGBTQIAPN+</a>
+    </nav>
+    <div class="menu-foot">
+      <span>CRP 17/6610</span>
+      <a href="https://instagram.com/psicologo.lucass" target="_blank" rel="noopener noreferrer" class="u-link">@psicologo.lucass</a>
     </div>
   </div>
 
   <main id="conteudo">
 
-  <!-- ============ HERO ============ -->
-  <section id="inicio" class="hero">
-    <div class="floating-shapes">
-      <div class="floating-shape shape-1"></div>
-      <div class="floating-shape shape-2"></div>
-      <div class="floating-shape shape-3"></div>
+    <!-- ============ 00 · NOITE ============ -->
+    <section id="inicio" class="hero" data-theme="dark" data-chapter="Noite">
+      <canvas class="hero-dust" id="dust" aria-hidden="true"></canvas>
+      <div class="words" aria-hidden="true">
+        <div class="words-layer words-layer--base" id="wordsBase"></div>
+        <div class="words-layer words-layer--lit" id="wordsLit"></div>
+      </div>
+      <div class="hero-lantern" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <h1 class="hero-h1">
+          <span class="eyebrow hero-eyebrow">Psicólogo clínico · Natal, RN</span>
+          <span class="hero-title" data-split>Alguma coisa mudou, ou precisa&nbsp;mudar. <em>Vamos escutar&nbsp;isso.</em></span>
+        </h1>
+        <div class="hero-bottom">
+          <p class="hero-sub">Psicanálise para adultos e idosos. Presencial em Natal, online e para brasileiros no exterior.</p>
+          <div class="hero-ctas">
+            <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20gostaria%20de%20conversar%20sobre%20come%C3%A7ar%20uma%20an%C3%A1lise." target="_blank" rel="noopener noreferrer" class="btn btn--sand" data-magnetic data-cursor="WhatsApp">
+              <span class="btn-fill" aria-hidden="true"></span>
+              <span class="roll" data-text="Quero conversar">Quero conversar</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#sobre" class="u-link hero-more">Conhecer o trabalho</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="hero-hint" aria-hidden="true"><span class="hint-fine">Mova a luz pelo escuro</span><span class="hint-touch">Toque e arraste no escuro</span></p>
+      <a href="#sobre" class="scroll-cue" aria-label="Rolar para a próxima seção"><span></span></a>
+    </section>
+
+    <!-- Pergunta 1: as palavras acendem com a rolagem; "repetindo" ecoa -->
+    <div class="question" data-theme="dark" data-chapter="Noite">
+      <p class="question-text" data-scrub>O que você anda <span class="echo" data-echo="repetindo">repetindo</span> sem&nbsp;saber&nbsp;por&nbsp;quê?</p>
     </div>
 
-    <div class="hidden-words-base" id="wordsBase"></div>
-    <div class="hidden-words-reveal" id="wordsReveal"></div>
-    <div class="mouse-glow" id="mouseGlow"></div>
+    <!-- ============ 01 · O ENCONTRO ============ -->
+    <section id="sobre" class="about" data-theme="dark" data-chapter="Encontro">
+      <div class="wrap about-grid">
+        <figure class="portrait" id="portrait" data-cursor="Luz">
+          <picture>
+            <source type="image/webp" srcset="assets/img/lucas-santos-800.webp 800w, assets/img/lucas-santos-1200.webp 1200w" sizes="(min-width: 900px) 40vw, 90vw">
+            <img class="portrait-img portrait-img--dim" src="assets/img/lucas-santos-800.jpg" srcset="assets/img/lucas-santos-800.jpg 800w, assets/img/lucas-santos-1200.jpg 1200w" sizes="(min-width: 900px) 40vw, 90vw" width="800" height="1120" loading="lazy" decoding="async" alt="Lucas Santos, psicólogo clínico, sentado em uma poltrona lendo um livro">
+          </picture>
+          <picture aria-hidden="true">
+            <source type="image/webp" srcset="assets/img/lucas-santos-800.webp 800w, assets/img/lucas-santos-1200.webp 1200w" sizes="(min-width: 900px) 40vw, 90vw">
+            <img class="portrait-img portrait-img--lit" src="assets/img/lucas-santos-800.jpg" srcset="assets/img/lucas-santos-800.jpg 800w, assets/img/lucas-santos-1200.jpg 1200w" sizes="(min-width: 900px) 40vw, 90vw" width="800" height="1120" loading="lazy" decoding="async" alt="">
+          </picture>
+          <span class="portrait-frame" aria-hidden="true"></span>
+        </figure>
 
-    <div class="hero-content">
-      <!-- O h1 inclui o rótulo para que "psicólogo clínico em Natal" faça parte do título principal da página -->
-      <h1 class="hero-heading">
-        <span class="hero-label" style="animation-delay:.3s">Psicólogo clínico · Natal, RN</span>
-        <span class="hero-title" style="animation-delay:.5s">Alguma coisa mudou,<br class="br-wide"> ou precisa mudar.<br>Vamos escutar isso.</span>
-      </h1>
-      <p class="hero-subtitle" style="animation-delay:.9s">Orientação psicanalítica, para adultos e idosos. Presencial em Natal e online, inclusive para brasileiros que vivem fora do país.</p>
-      <div class="hero-ctas" style="animation-delay:1.2s">
-        <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20gostaria%20de%20conversar%20sobre%20come%C3%A7ar%20uma%20an%C3%A1lise." target="_blank" rel="noopener noreferrer" class="btn-fill btn-primary">
-          <span>Quero conversar</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-        <a href="#sobre" class="btn-secondary">Conhecer o trabalho</a>
+        <div class="about-text">
+          <!-- o rótulo fica dentro do h2: os termos de busca fazem parte do título -->
+          <h2 class="h2-group"><span class="eyebrow" data-reveal><span class="idx">01</span> O Encontro · Psicólogo clínico em Natal</span> <span class="h2" data-split>Uma pergunta que vem <em>de&nbsp;longe.</em></span></h2>
+          <p class="lead" data-reveal>Desde criança eu quis entender o porquê das coisas. A psicanálise foi onde essa pergunta pôde ir mais longe: o que se repete sem que a gente saiba por quê.</p>
+          <p class="statement" data-reveal>Não trabalho com conselhos nem fórmulas. <em>Trabalho com a sua palavra.</em></p>
+          <dl class="facts" data-reveal>
+            <div class="fact"><dt><span class="count" data-count="2023" data-from="2000">2023</span></dt><dd>início da clínica</dd></div>
+            <div class="fact"><dt>Natal</dt><dd>online · exterior</dd></div>
+          </dl>
+        </div>
       </div>
-      <p class="hero-note" style="animation-delay:1.4s">Pode ser só um oi. Você não precisa chegar explicando.</p>
+    </section>
+
+    <!-- ============ 02 · O DESVELAR ============ -->
+    <section id="psicanalise" class="analysis" data-theme="dark" data-chapter="Desvelar">
+      <div class="wrap">
+        <!-- o rótulo fica dentro do h2: os termos de busca fazem parte do título -->
+        <h2 class="h2-group"><span class="eyebrow" data-reveal><span class="idx">02</span> O Desvelar · Psicanálise presencial e online</span> <span class="h2" data-split>Uma conversa que leva a sério <em>o que você&nbsp;diz.</em></span></h2>
+
+        <blockquote class="quote">
+          <p data-scrub>“Na psicanálise, nada acontece além de uma troca de palavras.”</p>
+          <footer>Freud, <cite>Conferências introdutórias sobre psicanálise</cite> (1916-1917)</footer>
+        </blockquote>
+
+        <p class="lead analysis-lead" data-reveal>Você fala o que vier, sem organizar. Eu escuto. Com o tempo, o que se repete aparece, e escolhas que pareciam automáticas passam a ser suas.</p>
+
+        <ul class="modes" data-reveal>
+          <li class="mode">
+            <svg class="mode-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <h3>Presencial</h3>
+            <p>Em Natal. O local vai na mensagem em que combinamos.</p>
+          </li>
+          <li class="mode">
+            <svg class="mode-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <h3>Online</h3>
+            <p>Por vídeo, com a mesma escuta, de qualquer lugar.</p>
+          </li>
+          <li class="mode">
+            <svg class="mode-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <h3>Fora do Brasil</h3>
+            <p>Um horário bom para os dois fusos.</p>
+          </li>
+          <li class="mode">
+            <svg class="mode-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <h3>Frequência</h3>
+            <p>Combinada conforme o seu momento.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Motivos: duas faixas em sentidos opostos, aceleram com a rolagem -->
+    <section class="reasons" data-theme="dark" data-chapter="Aurora" aria-labelledby="reasonsTitle">
+      <div class="wrap reasons-head">
+        <h2 class="reasons-title" id="reasonsTitle" data-split>Por que procurar <em>psicanálise?</em></h2>
+        <p class="reasons-sub" data-reveal>Não é preciso estar em crise.</p>
+      </div>
+      <div class="marquee" data-dir="-1" data-speed="38">
+        <div class="marquee-track">
+          <span class="tag">Um fim que ficou sem lugar</span>
+          <span class="tag">Algo que servia e deixou de servir</span>
+          <span class="tag">Uma repetição que você já reconhece</span>
+        </div>
+      </div>
+      <div class="marquee" data-dir="1" data-speed="30">
+        <div class="marquee-track">
+          <span class="tag">Uma decisão que pesa</span>
+          <span class="tag">Falta de palavra para o que se vive</span>
+          <span class="tag">A sensação de que é hora</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 · POR ONDE COMEÇAR (o dia nasce aqui) ============ -->
+    <section id="comecar" class="start" data-theme="light" data-chapter="Amanhecer">
+      <div class="wrap">
+        <div class="start-head">
+          <!-- o rótulo fica dentro do h2: os termos de busca fazem parte do título -->
+          <h2 class="h2-group"><span class="eyebrow" data-reveal><span class="idx">03</span> Por onde começar · Temas de atendimento</span> <span class="h2" data-split>Por onde você <em>quer começar?</em></span></h2>
+          <p class="start-sub" data-reveal>Toque num tema para saber mais, ou no círculo para conversar direto no WhatsApp.</p>
+        </div>
+
+        <ol class="topics">
+          <li><div class="topic">
+            <a class="topic-link" data-cursor="Ler" href="paginas/psicologo-relacionamentos-natal/" aria-label="Relacionamentos: saiba mais"></a>
+            <span class="topic-n">01</span><span class="topic-t">Relacionamentos</span><span class="topic-d">Escolhas que se repetem, relações que acabam ou que não acabam.</span><a class="topic-go topic-wa" href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20relacionamentos." target="_blank" rel="noopener noreferrer" data-cursor="WhatsApp" aria-label="Conversar sobre relacionamentos no WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+          </div></li>
+          <li><div class="topic">
+            <a class="topic-link" data-cursor="Ler" href="paginas/psicologo-depressao-natal/" aria-label="Depressão e autoestima: saiba mais"></a>
+            <span class="topic-n">02</span><span class="topic-t">Depressão e autoestima</span><span class="topic-d">Duvidar do próprio valor, seguir funcionando só por fora.</span><a class="topic-go topic-wa" href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20depress%C3%A3o%20e%20autoestima." target="_blank" rel="noopener noreferrer" data-cursor="WhatsApp" aria-label="Conversar sobre depressão e autoestima no WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+          </div></li>
+          <li><div class="topic">
+            <a class="topic-link" data-cursor="Ler" href="paginas/psicologo-brasileiro-no-exterior/" aria-label="Viver fora do Brasil: saiba mais"></a>
+            <span class="topic-n">03</span><span class="topic-t">Viver fora do Brasil</span><span class="topic-d">Morar longe também é perder a língua, o lugar que era seu.</span><a class="topic-go topic-wa" href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20viver%20fora%20do%20Brasil." target="_blank" rel="noopener noreferrer" data-cursor="WhatsApp" aria-label="Conversar sobre viver fora do brasil no WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+          </div></li>
+          <li><div class="topic">
+            <a class="topic-link" data-cursor="Ler" href="paginas/psicologo-luto-natal/" aria-label="Perdas e fins: saiba mais"></a>
+            <span class="topic-n">04</span><span class="topic-t">Perdas e fins</span><span class="topic-d">Um luto, uma separação, uma fase que acabou.</span><a class="topic-go topic-wa" href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20perdas%20e%20fins." target="_blank" rel="noopener noreferrer" data-cursor="WhatsApp" aria-label="Conversar sobre perdas e fins no WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+          </div></li>
+          <li><div class="topic">
+            <a class="topic-link" data-cursor="Ler" href="paginas/psicologo-lgbt-natal/" aria-label="LGBTQIAPN+: saiba mais"></a>
+            <span class="topic-n">05</span><span class="topic-t">LGBTQIAPN+</span><span class="topic-d">Sexualidade e identidade, sem pressa de classificar.</span><a class="topic-go topic-wa" href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20quest%C3%B5es%20LGBTQIAPN%2B." target="_blank" rel="noopener noreferrer" data-cursor="WhatsApp" aria-label="Conversar sobre LGBTQIAPN+ no WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+          </div></li>
+          <li><div class="topic topic--open">
+            <a class="topic-link" data-cursor="WhatsApp" href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20ainda%20n%C3%A3o%20sei%20bem%20como%20dizer%20o%20que%20estou%20sentindo." target="_blank" rel="noopener noreferrer" aria-label="Ainda não tem nome: conversar no WhatsApp"></a>
+            <span class="topic-n">06</span><span class="topic-t"><em>Ainda não tem nome</em></span><span class="topic-d">Algo incomoda e ainda não há palavra. Pode começar assim.</span><span class="topic-go topic-wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+          </div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 04 · DÚVIDAS ============ -->
+    <section id="duvidas" class="faq" data-theme="light" data-chapter="Manhã">
+      <div class="wrap faq-grid">
+        <div class="faq-head">
+          <!-- o rótulo fica dentro do h2: os termos de busca fazem parte do título -->
+          <h2 class="h2-group"><span class="eyebrow" data-reveal><span class="idx">04</span> Dúvidas sobre psicoterapia e psicanálise</span> <span class="h2" data-split>Perguntas que <em>talvez você&nbsp;tenha.</em></span></h2>
+          <p class="faq-note" data-reveal>A análise não é atendimento de urgência. Em crise, ligue para o CVV (<a href="tel:188" class="u-link">188</a>) ou o SAMU (<a href="tel:192" class="u-link">192</a>).</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <div class="qa is-open">
+            <h3><button class="qa-q" aria-expanded="true" aria-controls="qa1" id="qa1b"><span>Preciso saber o que dizer?</span><span class="qa-ico" aria-hidden="true"></span></button></h3>
+            <div class="qa-a" id="qa1" role="region" aria-labelledby="qa1b"><div><p>Não. A análise começa pelo que ainda está confuso, e é a partir do que aparecer que a escuta trabalha. Você pode chegar sem pergunta pronta.</p></div></div>
+          </div>
+          <div class="qa">
+            <h3><button class="qa-q" aria-expanded="false" aria-controls="qa2" id="qa2b"><span>Como é a primeira sessão?</span><span class="qa-ico" aria-hidden="true"></span></button></h3>
+            <div class="qa-a" id="qa2" role="region" aria-labelledby="qa2b"><div><p>É um encontro de escuta, sem roteiro fixo. Você traz o que quiser, eu escuto e perguntamos juntos o que isso pede. Frequência e horário a gente combina por mensagem, e você sente se esse trabalho faz sentido para você.</p></div></div>
+          </div>
+          <div class="qa">
+            <h3><button class="qa-q" aria-expanded="false" aria-controls="qa3" id="qa3b"><span>Quanto custa?</span><span class="qa-ico" aria-hidden="true"></span></button></h3>
+            <div class="qa-a" id="qa3" role="region" aria-labelledby="qa3b"><div><p>O valor é fixo. Eu envio na mesma mensagem em que combinamos os horários.</p></div></div>
+          </div>
+          <div class="qa">
+            <h3><button class="qa-q" aria-expanded="false" aria-controls="qa4" id="qa4b"><span>O atendimento online funciona? E se eu moro fora?</span><span class="qa-ico" aria-hidden="true"></span></button></h3>
+            <div class="qa-a" id="qa4" role="region" aria-labelledby="qa4b"><div><p>Funciona. O que sustenta o trabalho é a escuta e a regularidade, não o espaço físico. Para quem vive no exterior, combino um horário que fique bom para os dois fusos.</p></div></div>
+          </div>
+          <div class="qa">
+            <h3><button class="qa-q" aria-expanded="false" aria-controls="qa5" id="qa5b"><span>Onde é o presencial?</span><span class="qa-ico" aria-hidden="true"></span></button></h3>
+            <div class="qa-a" id="qa5" role="region" aria-labelledby="qa5b"><div><p>Em Natal, em salas de clínicas diferentes. O local depende do dia e do horário combinados e da minha disponibilidade, e eu informo na mensagem em que marcamos.</p></div></div>
+          </div>
+          <div class="qa">
+            <h3><button class="qa-q" aria-expanded="false" aria-controls="qa6" id="qa6b"><span>Como funcionam faltas e remarcações?</span><span class="qa-ico" aria-hidden="true"></span></button></h3>
+            <div class="qa-a" id="qa6" role="region" aria-labelledby="qa6b"><div><p>O horário fica reservado para você. Remarcações com aviso de 24 horas não têm custo; sessões não comunicadas a tempo são cobradas. Isso faz parte do enquadre do trabalho.</p></div></div>
+          </div>
+          <div class="qa">
+            <h3><button class="qa-q" aria-expanded="false" aria-controls="qa7" id="qa7b"><span>Quanto tempo dura uma análise?</span><span class="qa-ico" aria-hidden="true"></span></button></h3>
+            <div class="qa-a" id="qa7" role="region" aria-labelledby="qa7b"><div><p>Não há prazo fixo. O que determina a duração é o trabalho que se faz, não um calendário externo. Algumas questões se movem em poucos meses; outras pedem mais tempo.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pergunta 2: as palavras saem do desfoque, como algo dito em voz alta -->
+    <div class="question question--light" data-theme="light" data-chapter="Manhã">
+      <p class="question-text" data-scrub="focus">O que você já sabe, mas ainda não disse <em>em&nbsp;voz&nbsp;alta?</em></p>
     </div>
 
-    <div class="scroll-indicator" style="animation-delay:2s">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-    </div>
-  </section>
+    <!-- ============ 05 · O DESPERTAR ============ -->
+    <section id="contato" class="contact" data-theme="light" data-chapter="Despertar">
+      <div class="wrap contact-inner">
+        <!-- o rótulo fica dentro do h2: os termos de busca fazem parte do título -->
+        <h2 class="h2-group"><span class="eyebrow" data-reveal><span class="idx">05</span> O Despertar · Contato em Natal e online</span> <span class="contact-title" data-split>O primeiro passo pode ser <em>só uma&nbsp;mensagem.</em></span></h2>
 
-  <!-- ============ QUESTION BAND 1 ============ -->
-  <div class="question-band">
-    <p class="question-band-text reveal-words">O que você anda repetindo<br>sem saber por quê?</p>
-  </div>
-
-  <!-- ============ ABOUT ============ -->
-  <section id="sobre" class="about">
-    <div class="about-shape"></div>
-    <div class="about-grid">
-      <div class="about-text reveal reveal--left">
-        <h2 class="about-title"><span class="section-label">O Encontro · Psicólogo clínico em Natal</span> Uma pergunta que<br>vem de longe.</h2>
-        <p>Cheguei à psicologia por acidente. Queria cursar História, e a vida me levou por outro caminho. Mas a pergunta que me trouxe até aqui é mais antiga que a escolha do curso: desde criança eu quis entender o porquê das coisas, da vida, do pensamento, de existir. A psicologia acabou sendo o lugar onde essa curiosidade pôde virar ofício.</p>
-        <p>A psicanálise veio como o lugar onde essa pergunta podia ir mais longe: o que está por trás do que a gente faz, o que se repete sem que a gente saiba por quê.</p>
-        <p>Sou Lucas Santos, psicólogo clínico com orientação psicanalítica, e atendo desde 2023. Recebo adultos e idosos, presencialmente em Natal e online, inclusive brasileiros que vivem fora do país. Não trabalho com conselhos nem com fórmulas. Trabalho com a sua palavra.</p>
-        <div class="about-stats reveal-group">
-          <div class="about-stat">
-            <span class="num">Clínica</span>
-            <span class="label">desde 2023</span>
-          </div>
-          <div class="about-stat">
-            <span class="num">Natal</span>
-            <span class="label">online · exterior</span>
-          </div>
-        </div>
-      </div>
-      <div class="about-portrait-wrap reveal reveal--right" data-delay="2">
-        <div class="about-portrait-glow"></div>
-        <picture>
-          <source type="image/webp" srcset="assets/img/lucas-santos-800.webp 800w, assets/img/lucas-santos-1200.webp 1200w" sizes="(min-width: 768px) 448px, min(448px, calc(100vw - 48px))">
-          <img src="assets/img/lucas-santos-800.jpg" srcset="assets/img/lucas-santos-800.jpg 800w, assets/img/lucas-santos-1200.jpg 1200w" sizes="(min-width: 768px) 448px, min(448px, calc(100vw - 48px))" width="800" height="1120" loading="lazy" decoding="async" alt="Lucas Santos, psicólogo clínico, sentado em uma poltrona lendo um livro" class="about-portrait">
-        </picture>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PSYCHOANALYSIS ============ -->
-  <section id="psicanalise" class="psychoanalysis">
-    <div class="psychoanalysis-shape"></div>
-    <div class="psychoanalysis-inner">
-      <div class="psychoanalysis-intro reveal">
-        <h2 class="psychoanalysis-title"><span class="section-label">O Desvelar · Psicanálise presencial e online</span> Uma conversa que leva<br class="br-wide"> a sério o que você diz.</h2>
-        <p class="psychoanalysis-text">Sócrates dizia que uma vida não examinada não vale a pena ser vivida. A psicanálise é um jeito de examinar a própria vida, não sozinho, mas com alguém que escuta.</p>
-        <p class="psychoanalysis-text">É mais simples do que parece. Freud, que a criou, resumiu o método assim: na psicanálise, nada acontece além de uma troca de palavras. Você fala o que vier, sem precisar organizar nem chegar com a pergunta pronta, e eu escuto. Com o tempo, o que se repete começa a aparecer, o que parecia sem explicação ganha sentido, e escolhas que pareciam automáticas passam a ser suas.</p>
-        <p class="psychoanalysis-source">Freud, <cite>Conferências introdutórias sobre psicanálise</cite> (1916-1917).</p>
-      </div>
-
-      <div class="session-grid reveal-group">
-        <div class="session-card">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <h3>Presencial</h3>
-          <p>Em Natal, em salas de clínicas diferentes. O local depende do dia e do horário combinados e da minha disponibilidade, e eu te informo na mesma mensagem em que combinamos a sessão.</p>
-        </div>
-        <div class="session-card">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          <h3>Online</h3>
-          <p>Por vídeo, com a mesma escuta e presença, de qualquer lugar do Brasil.</p>
-        </div>
-        <div class="session-card">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <h3>Fora do Brasil</h3>
-          <p>Para brasileiros que vivem no exterior. Combino um horário que fique bom para os dois fusos.</p>
-        </div>
-        <div class="session-card">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          <h3>Frequência</h3>
-          <p>Combinada em conjunto, conforme o momento e o percurso de cada pessoa.</p>
-        </div>
-      </div>
-
-      <div class="reasons reveal">
-        <h3 class="reasons-title">Por que procurar psicanálise?</h3>
-        <p class="reasons-subtitle">Não é preciso estar em crise, nem saber o que dizer. Muita gente chega só porque algo mudou, ou precisa mudar.</p>
-        <!-- Faixa em movimento: o landing.js duplica os motivos para o loop ficar contínuo -->
-        <div class="reasons-marquee" id="reasonsMarquee">
-          <div class="reasons-track">
-            <div class="reasons-group">
-              <span class="reason-tag">Um fim que ficou sem lugar</span>
-              <span class="reason-tag">Algo que servia e deixou de servir</span>
-              <span class="reason-tag">Uma repetição que você já reconhece</span>
-              <span class="reason-tag">Uma decisão que pesa</span>
-              <span class="reason-tag">Falta de palavra para o que se vive</span>
-              <span class="reason-tag">A sensação de que é hora</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ POR ONDE COMEÇAR ============ -->
-  <section id="comecar" class="benefits">
-    <div class="benefits-inner">
-      <div class="section-header reveal">
-        <h2 class="section-title section-title--dark"><span class="section-label section-label--dark">Por onde começar · Temas de atendimento</span> Por onde você<br>quer começar?</h2>
-        <p class="section-subtitle">Se algum destes temas fala de você, toque e conte em uma frase. Se nenhum, o último serve.</p>
-      </div>
-      <div class="benefits-track reveal-group" id="benefitsTrack" tabindex="0" role="region" aria-label="Temas para começar. Role para o lado para ver mais.">
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <h3>Relacionamentos</h3>
-          <p>Escolhas que se repetem, relações que acabam ou que não acabam, o que se espera do outro.</p>
-          <div class="benefit-actions">
-            <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20relacionamentos." target="_blank" rel="noopener noreferrer" class="benefit-cta" aria-label="Quero falar sobre relacionamentos (abre o WhatsApp)">Quero falar sobre isso</a>
-            <a href="paginas/psicologo-relacionamentos-natal/" class="benefit-more" aria-label="Saiba mais sobre relacionamentos">Saiba mais</a>
-          </div>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          </div>
-          <h3>Depressão e autoestima</h3>
-          <p>Duvidar do próprio valor, perder o sentido do que antes movia, seguir funcionando por fora.</p>
-          <div class="benefit-actions">
-            <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20depress%C3%A3o%20e%20autoestima." target="_blank" rel="noopener noreferrer" class="benefit-cta" aria-label="Quero falar sobre depressão e autoestima (abre o WhatsApp)">Quero falar sobre isso</a>
-            <a href="paginas/psicologo-depressao-natal/" class="benefit-more" aria-label="Saiba mais sobre depressão e autoestima">Saiba mais</a>
-          </div>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          </div>
-          <h3>Viver fora do Brasil</h3>
-          <p>Morar longe também é perder algo, a língua, o jeito de ser entendido, o lugar que era seu.</p>
-          <div class="benefit-actions">
-            <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20viver%20fora%20do%20Brasil." target="_blank" rel="noopener noreferrer" class="benefit-cta" aria-label="Quero falar sobre viver fora do Brasil (abre o WhatsApp)">Quero falar sobre isso</a>
-            <a href="paginas/psicologo-brasileiro-no-exterior/" class="benefit-more" aria-label="Saiba mais sobre viver fora do Brasil">Saiba mais</a>
-          </div>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 3 2 4.5 0"/><path d="M3 18c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 3 2 4.5 0"/></svg>
-          </div>
-          <h3>Perdas e fins</h3>
-          <p>Um luto, uma separação, uma fase que acabou e deixou algo sem lugar.</p>
-          <div class="benefit-actions">
-            <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20perdas%20e%20fins." target="_blank" rel="noopener noreferrer" class="benefit-cta" aria-label="Quero falar sobre perdas e fins (abre o WhatsApp)">Quero falar sobre isso</a>
-            <a href="paginas/psicologo-luto-natal/" class="benefit-more" aria-label="Saiba mais sobre luto e perdas">Saiba mais</a>
-          </div>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-          </div>
-          <h3>LGBTQIAPN+</h3>
-          <p>Sexualidade e identidade, o que se diz e o que se cala em casa, no trabalho, em si. Escuta sem pressa de classificar.</p>
-          <div class="benefit-actions">
-            <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20quest%C3%B5es%20LGBTQIAPN%2B." target="_blank" rel="noopener noreferrer" class="benefit-cta" aria-label="Quero falar sobre questões LGBTQIAPN+ (abre o WhatsApp)">Quero falar sobre isso</a>
-            <a href="paginas/psicologo-lgbt-natal/" class="benefit-more" aria-label="Saiba mais sobre questões LGBTQIAPN+">Saiba mais</a>
-          </div>
-        </div>
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><line x1="8.5" y1="11.5" x2="8.51" y2="11.5"/><line x1="12" y1="11.5" x2="12.01" y2="11.5"/><line x1="15.5" y1="11.5" x2="15.51" y2="11.5"/></svg>
-          </div>
-          <h3>Ainda não tem nome</h3>
-          <p>Algo mudou, algo incomoda e ainda não há palavra. Pode começar assim.</p>
-          <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20ainda%20n%C3%A3o%20sei%20bem%20como%20dizer%20o%20que%20estou%20sentindo." target="_blank" rel="noopener noreferrer" class="benefit-cta" aria-label="Quero falar sobre algo que ainda não tem nome (abre o WhatsApp)">Quero falar sobre isso</a>
-        </div>
-      </div>
-      <div class="carousel-controls reveal" data-delay="3">
-        <button class="carousel-btn" id="benefitsPrev" aria-label="Temas anteriores" aria-controls="benefitsTrack">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        </button>
-        <div class="carousel-progress" aria-hidden="true"><span class="carousel-progress-bar" id="benefitsProgress"></span></div>
-        <button class="carousel-btn" id="benefitsNext" aria-label="Próximos temas" aria-controls="benefitsTrack">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FAQ ============ -->
-  <section id="duvidas" class="faq">
-    <div class="faq-inner">
-      <div class="section-header reveal">
-        <h2 class="section-title section-title--dark"><span class="section-label section-label--dark">Dúvidas sobre psicoterapia e psicanálise</span> Perguntas que<br>talvez você tenha.</h2>
-      </div>
-      <div class="faq-list reveal-group">
-        <div class="faq-item open">
-          <button class="faq-question">
-            <span>Preciso saber o que dizer?</span>
-            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Não. A análise começa pelo que ainda está confuso, e é a partir do que aparecer que a escuta trabalha. Você pode chegar sem pergunta pronta.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>Como é a primeira sessão?</span>
-            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">É um encontro de escuta, sem roteiro fixo. Você traz o que quiser, eu escuto e perguntamos juntos o que isso pede. Frequência e horário a gente combina por mensagem, e você sente se esse trabalho faz sentido para você.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>Quanto custa?</span>
-            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">O valor é fixo. Eu envio na mesma mensagem em que combinamos os horários.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>O atendimento online funciona? E se eu moro fora?</span>
-            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Funciona. O que sustenta o trabalho é a escuta e a regularidade, não o espaço físico. Para quem vive no exterior, combino um horário que fique bom para os dois fusos.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>Onde é o presencial?</span>
-            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Em Natal, em salas de clínicas diferentes. O local depende do dia e do horário combinados e da minha disponibilidade, e eu informo na mensagem em que marcamos.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>Como funcionam faltas e remarcações?</span>
-            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">O horário fica reservado para você. Remarcações com aviso de 24 horas não têm custo; sessões não comunicadas a tempo são cobradas. Isso faz parte do enquadre do trabalho.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>Quanto tempo dura uma análise?</span>
-            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Não há prazo fixo. O que determina a duração é o trabalho que se faz, não um calendário externo. Algumas questões se movem em poucos meses; outras pedem mais tempo.</div>
-          </div>
-        </div>
-      </div>
-      <p class="faq-note">A análise não é atendimento de urgência. Em crise, procure o CVV (<a href="tel:188">188</a>) ou o SAMU (<a href="tel:192">192</a>).</p>
-    </div>
-  </section>
-
-  <!-- ============ QUESTION BAND 2 ============ -->
-  <div class="question-band question-band--light">
-    <p class="question-band-text reveal-words">O que você já sabe, mas ainda<br>não disse em voz alta?</p>
-  </div>
-
-  <!-- ============ CONTACT ============ -->
-  <section id="contato" class="contact">
-    <div class="contact-shape-1"></div>
-    <div class="contact-shape-2"></div>
-    <div class="contact-inner">
-      <div class="contact-header reveal">
-        <h2 class="contact-title"><span class="section-label section-label--dark">O Despertar · Contato em Natal e online</span> O primeiro passo pode<br class="br-wide"> ser só uma mensagem.</h2>
-        <p class="contact-text">Você não precisa chegar com a pergunta pronta. Conte em poucas palavras o que te trouxe até aqui e combinamos o melhor jeito de começar.</p>
-      </div>
-      <div class="contact-actions reveal" data-delay="3">
-        <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20gostaria%20de%20conversar%20sobre%20come%C3%A7ar%20uma%20an%C3%A1lise." target="_blank" rel="noopener noreferrer" class="btn-fill btn-whatsapp">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          <span>Chamar no WhatsApp</span>
-        </a>
-        <p class="contact-instagram">Escrevo e penso sobre escuta, amor, erro e tempo no Instagram. Se quiser me conhecer antes, <a href="https://instagram.com/psicologo.lucass" target="_blank" rel="noopener noreferrer">passe por lá</a>.</p>
-        <div class="contact-info">
-          <span class="contact-info-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Natal, RN · Online · Exterior</span>
-          </span>
-          <a href="https://instagram.com/psicologo.lucass" target="_blank" rel="noopener noreferrer" class="contact-info-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            <span>@psicologo.lucass</span>
+        <!-- O sol: nasce no horizonte quando a seção entra na tela. É o botão principal. -->
+        <div class="horizon" id="horizon">
+          <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20gostaria%20de%20conversar%20sobre%20come%C3%A7ar%20uma%20an%C3%A1lise." target="_blank" rel="noopener noreferrer" class="sun" data-magnetic="0.3" data-cursor="Enviar" aria-label="Chamar no WhatsApp">
+            <span class="sun-glow" aria-hidden="true"></span>
+            <span class="sun-disc">
+              <svg class="sun-ring" viewBox="0 0 200 200" aria-hidden="true">
+                <defs><path id="sunPath" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+                <text><textPath href="#sunPath" textLength="476" lengthAdjust="spacing">Chamar no WhatsApp · Chamar no WhatsApp · </textPath></text>
+              </svg>
+              <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </span>
           </a>
-          <a href="mailto:Lucas.henrique.psi@gmail.com" class="contact-info-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <span>Lucas.henrique.psi@gmail.com</span>
-          </a>
+          <span class="horizon-line" aria-hidden="true"></span>
         </div>
+
+        <p class="contact-sub" data-reveal>Conte em poucas palavras o que te trouxe até aqui.</p>
+
+        <ul class="contact-list" data-reveal>
+          <li><span class="contact-k">Onde</span><span>Natal, RN · Online · Exterior</span></li>
+          <li><span class="contact-k">Instagram</span><a href="https://instagram.com/psicologo.lucass" target="_blank" rel="noopener noreferrer" class="u-link">@psicologo.lucass</a></li>
+          <li><span class="contact-k">E-mail</span><a href="mailto:Lucas.henrique.psi@gmail.com" class="u-link">Lucas.henrique.psi@gmail.com</a></li>
+        </ul>
+
+        <nav class="foot-topics" aria-label="Temas de atendimento" data-reveal>
+          <span class="contact-k">Temas</span>
+          <a href="paginas/psicologo-relacionamentos-natal/" class="u-link">Relacionamentos</a>
+          <a href="paginas/psicologo-depressao-natal/" class="u-link">Depressão e autoestima</a>
+          <a href="paginas/psicologo-brasileiro-no-exterior/" class="u-link">Brasileiros no exterior</a>
+          <a href="paginas/psicologo-luto-natal/" class="u-link">Luto e perdas</a>
+          <a href="paginas/psicologo-lgbt-natal/" class="u-link">LGBTQIAPN+</a>
+        </nav>
       </div>
-      <nav class="footer-topics" aria-label="Temas de atendimento">
-        <span class="footer-topics-title">Temas</span>
-        <a href="paginas/psicologo-relacionamentos-natal/">Relacionamentos</a>
-        <a href="paginas/psicologo-depressao-natal/">Depressão e autoestima</a>
-        <a href="paginas/psicologo-brasileiro-no-exterior/">Brasileiros no exterior</a>
-        <a href="paginas/psicologo-luto-natal/">Luto e perdas</a>
-        <a href="paginas/psicologo-lgbt-natal/">LGBTQIAPN+</a>
-      </nav>
-      <div class="contact-footer reveal" data-delay="5">
-        <span class="footer-name">Lucas Santos</span>
-        <span class="footer-info">Psicólogo clínico · CRP 17/6610 · Natal, RN · Presencial, online e no exterior</span>
-        <button class="back-to-top" id="backToTop">
-          <span>Voltar ao topo</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+
+      <footer class="foot">
+        <div class="wrap"><div class="foot-in">
+        <span class="foot-name">Lucas Santos</span>
+        <span class="foot-info">Psicólogo clínico · CRP 17/6610 · Natal, RN</span>
+        <button class="to-top" id="toTop" data-cursor="Noite">
+          <span class="roll" data-text="Voltar à noite">Voltar à noite</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
         </button>
-      </div>
-    </div>
-  </section>
+        </div></div>
+      </footer>
+    </section>
 
   </main>
 
-  <!-- ============ FLOATING WHATSAPP ============ -->
-  <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20gostaria%20de%20conversar%20sobre%20come%C3%A7ar%20uma%20an%C3%A1lise." target="_blank" rel="noopener noreferrer" class="wa-float" id="waFloat" aria-label="Conversar com Lucas no WhatsApp">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-    <span class="wa-float-label">Quero conversar</span>
+  <!-- WhatsApp flutuante: aparece depois do herói, some quando o sol está na tela -->
+  <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20gostaria%20de%20conversar%20sobre%20come%C3%A7ar%20uma%20an%C3%A1lise." target="_blank" rel="noopener noreferrer" class="wa" id="wa" aria-label="Conversar com Lucas no WhatsApp" data-cursor="WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span class="wa-label">Quero conversar</span>
   </a>
 
-  <script src="landing.js"></script>
+  <script src="main.js" defer></script>
 </body>
 </html>

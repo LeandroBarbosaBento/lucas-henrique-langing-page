@@ -121,159 +121,250 @@
 }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../paginas.css">
+  <link rel="preload" href="../../assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../tema.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><span class="cursor-label"></span></span></div>
 
-  <header class="top">
-    <a href="../../" class="top-logo" aria-label="Lucas Santos, página inicial"><span class="top-mark" aria-hidden="true">L</span><span class="top-logo-name">Lucas Santos</span></a>
-    <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20quest%C3%B5es%20LGBTQIAPN%2B." target="_blank" rel="noopener noreferrer" class="top-cta">Quero conversar</a>
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav" data-theme="dark">
+    <a href="../../" class="nav-logo" aria-label="Lucas Santos, voltar ao início">
+      <span class="nav-logo-mark" aria-hidden="true">L</span><span class="nav-logo-text">Lucas Santos</span>
+    </a>
+    <div class="clock" aria-hidden="true">
+      <svg class="clock-orb" viewBox="0 0 24 24"><defs><mask id="moonMask"><rect width="24" height="24" fill="#fff"/><circle class="clock-shadow" cx="7" cy="8" r="8" fill="#000"/></mask></defs><circle cx="12" cy="12" r="7" fill="currentColor" mask="url(#moonMask)"/></svg>
+      <span class="clock-time">00:00</span>
+      <span class="clock-sep"></span>
+      <span class="clock-chapter">Noite</span>
+    </div>
+    <button class="nav-toggle" id="menuToggle" aria-controls="menu" aria-expanded="false" data-cursor="Menu">
+      <span class="nav-toggle-text">Menu</span>
+      <span class="nav-toggle-lines" aria-hidden="true"><span></span><span></span></span>
+    </button>
   </header>
+
+  <!-- ============ MENU: início, os temas e o contato ============ -->
+  <div class="menu" id="menu" aria-hidden="true" data-theme="dark">
+    <nav class="menu-links" aria-label="Menu">
+      <a href="../../" class="menu-link"><span class="menu-idx">00</span><span class="menu-word">Início</span></a>
+      <a href="../psicologo-brasileiro-no-exterior/" class="menu-link"><span class="menu-idx">01</span><span class="menu-word">Viver fora do Brasil</span></a>
+      <a href="../psicologo-lgbt-natal/" class="menu-link" aria-current="page"><span class="menu-idx">02</span><span class="menu-word">LGBTQIAPN+</span></a>
+      <a href="../psicologo-relacionamentos-natal/" class="menu-link"><span class="menu-idx">03</span><span class="menu-word">Relacionamentos</span></a>
+      <a href="../psicologo-depressao-natal/" class="menu-link"><span class="menu-idx">04</span><span class="menu-word">Depressão e autoestima</span></a>
+      <a href="../psicologo-luto-natal/" class="menu-link"><span class="menu-idx">05</span><span class="menu-word">Luto e perdas</span></a>
+      <a href="#contato" class="menu-link"><span class="menu-idx">06</span><span class="menu-word">Contato</span></a>
+    </nav>
+    <div class="menu-foot">
+      <span>CRP 17/6610</span>
+      <a href="https://instagram.com/psicologo.lucass" target="_blank" rel="noopener noreferrer" class="u-link">@psicologo.lucass</a>
+    </div>
+  </div>
 
   <main id="conteudo">
 
-    <!-- A noite -->
-    <section class="hero">
-      <div class="wrap">
-        <nav class="crumbs" aria-label="Você está em">
-          <ol>
-            <li><a href="../../">Início</a></li>
-            <li aria-current="page">LGBTQIAPN+</li>
-          </ol>
-        </nav>
-        <p class="eyebrow">Psicólogo clínico · Natal, RN e online</p>
-        <h1>Psicólogo para pessoas LGBTQIAPN+, <em>em Natal e online.</em></h1>
+    <!-- ============ NOITE ============ -->
+    <section class="hero t-hero" data-theme="dark" data-chapter="Noite">
+      <canvas class="hero-dust" id="dust" aria-hidden="true"></canvas>
+      <div class="words" aria-hidden="true">
+        <div class="words-layer words-layer--base" id="wordsBase" data-words="identidade,desejo,corpo,nome,segredo,orgulho,medo,família,afeto,voz,armário,liberdade,pertencer,amor,silêncio"></div>
+        <div class="words-layer words-layer--lit" id="wordsLit"></div>
+      </div>
+      <div class="hero-lantern" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <nav class="t-crumbs" aria-label="Você está em"><a href="../../" class="u-link">Início</a><span aria-hidden="true">/</span><span aria-current="page">LGBTQIAPN+</span></nav>
+        <h1 class="hero-h1">
+          <span class="eyebrow hero-eyebrow">Psicólogo clínico · Natal, RN e online</span>
+          <span class="hero-title" data-split>Psicólogo para pessoas LGBTQIAPN+, <em>em Natal e online.</em></span>
+        </h1>
         <div class="hero-bottom">
-          <p class="lead">Um lugar para falar de sexualidade e identidade sem pressa de classificar, e sem precisar se explicar antes de ser escutado.</p>
-          <div class="hero-actions">
-            <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20quest%C3%B5es%20LGBTQIAPN%2B." target="_blank" rel="noopener noreferrer" class="btn btn--light">Quero falar sobre isso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a href="#como-funciona" class="link">Como funciona</a>
+          <p class="hero-sub">Um lugar para falar de sexualidade e identidade sem pressa de classificar, e sem precisar se explicar antes de ser escutado.</p>
+          <div class="hero-ctas">
+            <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20quest%C3%B5es%20LGBTQIAPN%2B." target="_blank" rel="noopener noreferrer" class="btn btn--sand" data-magnetic data-cursor="WhatsApp">
+              <span class="btn-fill" aria-hidden="true"></span>
+              <span class="roll" data-text="Quero falar sobre isso">Quero falar sobre isso</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#como-funciona" class="u-link hero-more">Como funciona</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="hero-hint" aria-hidden="true"><span class="hint-fine">Mova a luz pelo escuro</span><span class="hint-touch">Toque e arraste no escuro</span></p>
+      <a href="#escuta" class="scroll-cue" aria-label="Rolar para a próxima seção"><span></span></a>
+    </section>
+
+    <!-- A pergunta do tema: as palavras acendem com a rolagem -->
+    <div class="question" data-theme="dark" data-chapter="Noite">
+      <p class="question-text" data-scrub>Onde você pode falar sem precisar se explicar antes?</p>
+    </div>
+
+    <!-- ============ 01 · ESCUTA ============ -->
+    <section id="escuta" class="t-section t-s1" data-theme="dark" data-chapter="Escuta">
+      <div class="wrap t-split">
+        <div class="t-head">
+          <p class="eyebrow" data-reveal><span class="idx">01</span> LGBTQIAPN+</p>
+          <h2 class="h2" data-split>O que se diz e o que se cala.</h2>
+        </div>
+        <div class="t-text" data-reveal>
+            <p>Em casa, no trabalho, entre amigos, às vezes dentro de si. Muita gente não chega para discutir a própria orientação ou identidade, mas tudo o que vem junto: a família, os relacionamentos, o medo, o cansaço de estar sempre atento.</p>
+        </div>
+      </div>
+      <div class="t-signs">
+        <div class="wrap t-signs-label"><p class="eyebrow" data-reveal>O que costuma trazer alguém</p></div>
+        <div class="marquee" data-dir="-1" data-speed="34">
+          <div class="marquee-track">
+          <span class="tag">Contar ou não contar, e para quem</span>
+          <span class="tag">A relação com a família</span>
+          <span class="tag">Relacionamentos e escolhas amorosas</span>
+          </div>
+        </div>
+        <div class="marquee" data-dir="1" data-speed="28">
+          <div class="marquee-track">
+          <span class="tag">Questões de identidade de gênero</span>
+          <span class="tag">Situações de preconceito e o que elas deixam</span>
+          <span class="tag">Algo que você ainda não sabe nomear</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- A luz: verde claro, depois um degradê até o creme, depois creme -->
-    <div class="content">
-
-      <section class="block block--mist">
-        <p class="dawn-q">Onde você pode falar sem precisar se explicar antes?</p>
-        <div class="block-in wrap">
-          <h2>O que se diz e o que se cala.</h2>
-          <div class="block-body">
-            <p>Em casa, no trabalho, entre amigos, às vezes dentro de si. Muita gente não chega para discutir a própria orientação ou identidade, mas tudo o que vem junto: a família, os relacionamentos, o medo, o cansaço de estar sempre atento.</p>
-            <p class="kicker">O que costuma trazer alguém</p>
-            <ol class="signs">
-              <li>Contar ou não contar, e para quem</li>
-              <li>A relação com a família</li>
-              <li>Relacionamentos e escolhas amorosas</li>
-              <li>Questões de identidade de gênero</li>
-              <li>Situações de preconceito e o que elas deixam</li>
-              <li>Algo que você ainda não sabe nomear</li>
-            </ol>
+    <!-- ============ 02 · DESVELAR ============ -->
+    <section class="t-section t-s2" data-theme="dark" data-chapter="Desvelar">
+      <div class="wrap">
+        <div class="t-split">
+          <div class="t-head">
+            <p class="eyebrow" data-reveal><span class="idx">02</span> Como a análise trabalha</p>
+            <h2 class="h2" data-split>Uma escuta sem pressa de classificar.</h2>
           </div>
-        </div>
-      </section>
-
-      <section class="block block--fade">
-        <div class="block-in wrap">
-          <h2>Uma escuta sem pressa de classificar.</h2>
-          <div class="block-body">
+          <div class="t-text" data-reveal>
             <p>Na psicanálise, ninguém é encaixado num diagnóstico ou numa categoria antes de falar. A sua orientação e a sua identidade não são um problema a ser tratado.</p>
             <p>O trabalho é com o que você traz, do jeito que você traz, e no tempo que isso pedir.</p>
           </div>
         </div>
-      </section>
-
-      <section class="block block--plain" id="como-funciona">
-        <div class="block-in wrap">
-          <h2>Como funciona o atendimento.</h2>
-          <div class="block-body">
-            <div class="author">
-              <picture>
-                <source type="image/webp" srcset="../../assets/img/lucas-santos-avatar-240.webp">
-                <img src="../../assets/img/lucas-santos-avatar-240.jpg" width="240" height="240" loading="lazy" decoding="async" alt="Foto de Lucas Santos, psicólogo clínico">
-              </picture>
-              <p><strong>Lucas Santos</strong>Psicólogo clínico com orientação psicanalítica, CRP 17/6610. Atendo adultos e idosos desde 2023. <a href="../../#sobre" class="link">Sobre mim</a></p>
-            </div>
-            <dl class="how">
-              <div><dt>Presencial</dt><dd>Em Natal. O local é informado na mesma mensagem em que combinamos a sessão.</dd></div>
-              <div><dt>Online</dt><dd>Por vídeo, de qualquer lugar do Brasil ou do exterior.</dd></div>
-              <div><dt>Frequência</dt><dd>Combinada em conjunto, conforme o seu momento.</dd></div>
-              <div><dt>Valor</dt><dd>Fixo. Eu envio na mesma mensagem em que combinamos os horários.</dd></div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      <section class="block block--plain">
-        <div class="block-in wrap">
-          <h2>Perguntas sobre terapia LGBTQIAPN+.</h2>
-          <div class="block-body">
-            <div class="faq">
-              <details>
-                <summary><span>Preciso falar sobre sexualidade logo na primeira sessão?</span></summary>
-                <p>Não. Você fala do que quiser, no seu tempo. Pode até chegar falando de outra coisa.</p>
-              </details>
-              <details>
-                <summary><span>O atendimento é sigiloso?</span></summary>
-                <p>Sim. O sigilo faz parte do Código de Ética de todo psicólogo, e vale para tudo o que é dito em sessão.</p>
-              </details>
-              <details>
-                <summary><span>Posso fazer online?</span></summary>
-                <p>Pode. O atendimento é presencial em Natal ou online, de qualquer lugar.</p>
-              </details>
-            </div>
-            <p class="note">A análise não é atendimento de urgência. Em crise, ligue para o CVV (<a href="tel:188">188</a>) ou o SAMU (<a href="tel:192">192</a>).</p>
-          </div>
-        </div>
-      </section>
-
-    </div>
-
-    <!-- O sol: a chamada final, na luz -->
-    <section class="cta">
-      <p class="kicker">O primeiro passo</p>
-      <h2>Pode ser só <em>uma mensagem.</em></h2>
-      <p>Você não precisa chegar com a pergunta pronta. Conte em uma frase o que te trouxe até aqui.</p>
-      <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20quest%C3%B5es%20LGBTQIAPN%2B." target="_blank" rel="noopener noreferrer" class="btn btn--forest">Chamar no WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
     </section>
 
-    <nav class="others wrap" aria-label="Outros temas">
-      <p class="kicker">Outros temas</p>
-      <ul>
-          <li><a href="../psicologo-brasileiro-no-exterior/">Viver fora do Brasil</a></li>
-          <li><a href="../psicologo-relacionamentos-natal/">Relacionamentos</a></li>
-          <li><a href="../psicologo-depressao-natal/">Depressão e autoestima</a></li>
-          <li><a href="../psicologo-luto-natal/">Luto e perdas</a></li>
-          <li><a href="../../#duvidas">Dúvidas gerais</a></li>
-      </ul>
-    </nav>
+    <!-- ============ 03 · COMO FUNCIONA ============ -->
+    <section id="como-funciona" class="t-section t-s3" data-theme="dark" data-chapter="Aurora">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal><span class="idx">03</span> Como funciona</p>
+        <h2 class="h2" data-split>Como funciona <em>o atendimento.</em></h2>
+        <div class="t-author" data-reveal>
+          <picture>
+            <source type="image/webp" srcset="../../assets/img/lucas-santos-avatar-240.webp">
+            <img src="../../assets/img/lucas-santos-avatar-240.jpg" width="240" height="240" loading="lazy" decoding="async" alt="Foto de Lucas Santos, psicólogo clínico">
+          </picture>
+          <p><strong>Lucas Santos</strong>Psicólogo clínico com orientação psicanalítica, CRP 17/6610. Atendo adultos e idosos desde 2023. <a href="../../#sobre" class="u-link">Sobre mim</a></p>
+        </div>
+        <ul class="modes" data-reveal>
+          <li class="mode">
+            <svg class="mode-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <h3>Presencial</h3>
+            <p>Em Natal. O local é informado na mesma mensagem em que combinamos a sessão.</p>
+          </li>
+          <li class="mode">
+            <svg class="mode-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <h3>Online</h3>
+            <p>Por vídeo, de qualquer lugar do Brasil ou do exterior.</p>
+          </li>
+          <li class="mode">
+            <svg class="mode-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <h3>Frequência</h3>
+            <p>Combinada em conjunto, conforme o seu momento.</p>
+          </li>
+          <li class="mode">
+            <svg class="mode-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+            <h3>Valor</h3>
+            <p>Fixo. Eu envio na mesma mensagem em que combinamos os horários.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 04 · DÚVIDAS (o dia nasce) ============ -->
+    <section class="faq t-faq" data-theme="light" data-chapter="Amanhecer">
+      <div class="wrap faq-grid">
+        <div class="faq-head">
+          <p class="eyebrow" data-reveal><span class="idx">04</span> Dúvidas</p>
+          <h2 class="h2" data-split>Perguntas sobre terapia LGBTQIAPN+.</h2>
+          <p class="faq-note" data-reveal>A análise não é atendimento de urgência. Em crise, ligue para o CVV (<a href="tel:188">188</a>) ou o SAMU (<a href="tel:192">192</a>).</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <div class="qa is-open">
+            <h3><button class="qa-q" aria-expanded="true" aria-controls="qa1" id="qa1b"><span>Preciso falar sobre sexualidade logo na primeira sessão?</span><span class="qa-ico" aria-hidden="true"></span></button></h3>
+            <div class="qa-a" id="qa1" role="region" aria-labelledby="qa1b"><div><p>Não. Você fala do que quiser, no seu tempo. Pode até chegar falando de outra coisa.</p></div></div>
+          </div>
+          <div class="qa">
+            <h3><button class="qa-q" aria-expanded="false" aria-controls="qa2" id="qa2b"><span>O atendimento é sigiloso?</span><span class="qa-ico" aria-hidden="true"></span></button></h3>
+            <div class="qa-a" id="qa2" role="region" aria-labelledby="qa2b"><div><p>Sim. O sigilo faz parte do Código de Ética de todo psicólogo, e vale para tudo o que é dito em sessão.</p></div></div>
+          </div>
+          <div class="qa">
+            <h3><button class="qa-q" aria-expanded="false" aria-controls="qa3" id="qa3b"><span>Posso fazer online?</span><span class="qa-ico" aria-hidden="true"></span></button></h3>
+            <div class="qa-a" id="qa3" role="region" aria-labelledby="qa3b"><div><p>Pode. O atendimento é presencial em Natal ou online, de qualquer lugar.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 · O DESPERTAR: o sol é o botão ============ -->
+    <section id="contato" class="contact" data-theme="light" data-chapter="Despertar">
+      <div class="wrap contact-inner">
+        <p class="eyebrow" data-reveal><span class="idx">05</span> O primeiro passo</p>
+        <h2 class="contact-title" data-split>Pode ser só <em>uma&nbsp;mensagem.</em></h2>
+
+        <div class="horizon" id="horizon">
+          <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20quest%C3%B5es%20LGBTQIAPN%2B." target="_blank" rel="noopener noreferrer" class="sun" data-magnetic="0.3" data-cursor="Enviar" aria-label="Chamar no WhatsApp">
+            <span class="sun-glow" aria-hidden="true"></span>
+            <span class="sun-disc">
+              <svg class="sun-ring" viewBox="0 0 200 200" aria-hidden="true">
+                <defs><path id="sunPath" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+                <text><textPath href="#sunPath" textLength="476" lengthAdjust="spacing">Chamar no WhatsApp · Chamar no WhatsApp · </textPath></text>
+              </svg>
+              <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </span>
+          </a>
+          <span class="horizon-line" aria-hidden="true"></span>
+        </div>
+
+        <p class="contact-sub" data-reveal>Você não precisa chegar com a pergunta pronta. Conte em uma frase o que te trouxe até aqui.</p>
+
+        <nav class="foot-topics t-others" aria-label="Outros temas" data-reveal>
+          <span class="contact-k">Outros temas</span>
+          <a href="../psicologo-brasileiro-no-exterior/" class="u-link">Viver fora do Brasil</a>
+          <a href="../psicologo-relacionamentos-natal/" class="u-link">Relacionamentos</a>
+          <a href="../psicologo-depressao-natal/" class="u-link">Depressão e autoestima</a>
+          <a href="../psicologo-luto-natal/" class="u-link">Luto e perdas</a>
+        </nav>
+      </div>
+
+      <footer class="foot">
+        <div class="wrap"><div class="foot-in">
+        <span class="foot-name">Lucas Santos</span>
+        <span class="foot-info">Psicólogo clínico · CRP 17/6610 · Natal, RN</span>
+        <button class="to-top" id="toTop" data-cursor="Noite">
+          <span class="roll" data-text="Voltar à noite">Voltar à noite</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+        </div></div>
+      </footer>
+    </section>
 
   </main>
 
-  <footer class="foot">
-    <div class="wrap">
-      <a href="../../" class="foot-name">Lucas Santos</a>
-      <span>Psicólogo clínico · CRP 17/6610 · Natal, RN · Presencial e online</span>
-      <nav aria-label="Contato">
-        <a href="https://instagram.com/psicologo.lucass" target="_blank" rel="noopener noreferrer" class="link">Instagram</a>
-        <a href="mailto:Lucas.henrique.psi@gmail.com" class="link">E-mail</a>
-      </nav>
-    </div>
-  </footer>
-
-  <!-- WhatsApp flutuante: fixo no canto inferior direito, com a mensagem do tema -->
-  <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20quest%C3%B5es%20LGBTQIAPN%2B." target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Conversar com Lucas no WhatsApp">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-    <span class="wa-float-label">Quero conversar</span>
+  <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20quest%C3%B5es%20LGBTQIAPN%2B." target="_blank" rel="noopener noreferrer" class="wa" id="wa" aria-label="Conversar com Lucas no WhatsApp" data-cursor="WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span class="wa-label">Quero conversar</span>
   </a>
 
+  <script src="../../main.js" defer></script>
 </body>
 </html>

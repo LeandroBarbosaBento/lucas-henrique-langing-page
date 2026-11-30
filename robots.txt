@@ -1,12 +1,12 @@
 User-agent: *
 Allow: /
 
-# v2 (prévia): as páginas HTML têm <meta name="robots" content="noindex">.
-# Elas NÃO podem ser bloqueadas aqui, senão o Google não lê o noindex.
-# Só os arquivos que não são páginas ficam bloqueados (a textura .svg
-# poderia aparecer no Google Imagens).
-Disallow: /v2/*.svg$
-Disallow: /v2/*.js$
-Disallow: /v2/*.css$
+# v1 (versão anterior, arquivada): as páginas HTML têm
+# <meta name="robots" content="noindex">. Elas NÃO podem ser bloqueadas aqui,
+# senão o Google não lê o noindex. Só os arquivos que não são páginas ficam
+# bloqueados.
+Disallow: /v1/*.css$
+Disallow: /v1/*.js$
+Disallow: /v1/*.svg$
 
 Sitemap: https://psicologo-lucas.com/sitemap.xml

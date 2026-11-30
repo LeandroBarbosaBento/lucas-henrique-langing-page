@@ -273,6 +273,7 @@
     hero.style.setProperty('--lx', lantern.x.toFixed(1) + 'px');
     hero.style.setProperty('--ly', lantern.y.toFixed(1) + 'px');
     hero.style.setProperty('--lr', lantern.r.toFixed(1) + 'px');
+    hero.style.setProperty('--ls', (lantern.r * 3.2 / 800).toFixed(3)); // tamanho do brilho, por escala
 
     if (RM) return;
     // as palavras se afastam da luz, como se evitassem ser ditas

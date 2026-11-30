@@ -1,313 +1,407 @@
-# Lucas Santos — Landing page
+# Lucas Santos · psicologo-lucas.com — "vir à luz"
 
-Página institucional de um psicólogo clínico com orientação psicanalítica, em
+Site do Lucas Santos, psicólogo clínico com orientação psicanalítica, em
 Natal/RN, com atendimento presencial, online e para brasileiros no exterior.
-O contato é feito direto pelo WhatsApp. O site usa só HTML, CSS e JavaScript
-puros, sem bibliotecas e sem build. Para ver, basta abrir o `index.html` no
-navegador.
+O contato é feito direto pelo WhatsApp. Usa só HTML, CSS e JavaScript puros,
+sem bibliotecas e sem build, publicado no GitHub Pages em
+**https://psicologo-lucas.com** (ver `CNAME`).
+
+Esta é a segunda versão do site (nasceu como prévia em `/v2/` e virou a
+oficial em 30/11/2026). A primeira versão está arquivada em `/v1/`, fora do
+Google (seção 7).
 
 ```
-index.html    estrutura e conteúdo
-style.css     todo o design (variáveis, layout, animações, responsivo)
-landing.js    palavras ocultas + luz do cursor, navbar, menu, FAQ,
-              entradas no scroll, faixa de motivos, carrossel,
-              WhatsApp flutuante
-assets/img/   retrato em 800 e 1200 px (WebP + JPG de fallback)
-assets/og-image.jpg   miniatura de compartilhamento (WhatsApp etc.)
+index.html          a home: estrutura, conteúdo, SEO e dados estruturados
+style.css           tokens, fontes, layout, animações, hover, responsivo
+main.js             tudo o que depende de tempo, cursor ou rolagem (home e páginas de tema)
+grain.svg           textura de grão
+paginas/tema.css    o que é só das páginas de tema (carregado depois do style.css)
+paginas/<tema>/     uma página por tema de atendimento (5)
+assets/img/         retrato (800 e 1200 px, WebP + JPG) e avatar (240 px)
+assets/fonts/       Cormorant Garamond e Plus Jakarta Sans (woff2) + licenças OFL
+assets/og-image.jpg miniatura de compartilhamento (WhatsApp etc.)
 favicon.ico, favicon-48.png, apple-touch-icon.png   ícones
 robots.txt, sitemap.xml   para buscadores
-_config.yml   impede o GitHub Pages de publicar os .md como páginas
+_config.yml         impede o GitHub Pages de publicar os .md e o PDF
+SEO.md, SEO.pdf     guia de SEO (o que foi feito e o que fazer fora do site)
+v1/                 a versão anterior, arquivada (noindex)
+v2/                 só redirecionamentos dos endereços antigos da prévia
 ```
-
-Publicado no GitHub Pages em **https://psicologo-lucas.com** (ver `CNAME`).
 
 ---
 
-## Direção — "vir à luz"
+## 1. Conceito
 
-O site inteiro é uma travessia que **começa na noite** (o não-dito, aquilo
-que ainda não tem nome) e **termina na luz, no contato**. A metáfora reproduz
-o movimento da própria análise, que parte do escuro e chega à palavra.
+A v1 já tinha a ideia certa: o site **começa na noite** (o não-dito) e
+**termina na luz** (o contato), como o movimento da própria análise. A v2
+leva a metáfora para a interação. **A luz é a interface**: em quase todas as
+seções, quem visita é que acende alguma coisa.
 
-Os rótulos das seções acompanham esse percurso: **O Encontro** (sobre),
-**O Desvelar** (psicanálise) e **O Despertar** (contato).
+| Momento | O que a luz faz |
+|---|---|
+| Abertura | Uma fresta de luz corta o escuro e a tela se abre como um olho |
+| Herói | O cursor (ou o dedo) é uma lanterna que revela as palavras ocultas |
+| Pergunta 1 | As palavras acendem uma a uma conforme a rolagem; "repetindo" ecoa |
+| O Encontro | O retrato começa em sombra e "vem à luz" com a rolagem; o cursor é uma lâmpada |
+| O Desvelar | A citação de Freud acende palavra por palavra; os cards têm uma luz que segue o cursor |
+| Por onde começar | O dia nasce no fundo; cada tema se ilumina ao passar o cursor |
+| Pergunta 2 | As palavras saem do desfoque, como algo finalmente dito em voz alta |
+| O Despertar | **O sol nasce no horizonte, e o sol é o botão do WhatsApp** |
 
-## Cores
+Um **relógio** na navegação acompanha o percurso: a página começa às
+**00:00** e termina às **07:00**. Ao lado, um ícone de lua vai enchendo até
+virar sol, e o nome do capítulo muda (Noite → Encontro → Desvelar → Aurora →
+Amanhecer → Manhã → Despertar). É um detalhe pequeno, mas resume o site
+inteiro numa linha.
 
-Os verdes continuam sendo a base, agora em tons mais acinzentados e
-terrosos, com areia como cor quente de destaque. As variáveis ficam no topo
-do [style.css](style.css):
+### Menos texto
 
-| Papel | Variável | Hex | Onde |
-|---|---|---|---|
-| Noite | `--night` | `#0F1713` | fundo do herói e base da página |
-| Meia-noite | `--midnight` | `#1A2B24` | transição da noite, palavras ocultas |
-| Floresta | `--forest` | `#2E5E4E` | verde principal; texto e botões sobre a luz |
-| Sálvia | `--sage` | `#82927E` | meio do amanhecer |
-| Oliva | `--olive` | `#B9C2B2` | primeira luz |
-| Alabastro | `--alabaster` | `#FAF3E0` | luz quente (fim de "Por onde começar", FAQ) |
-| Creme | `--cream` | `#FDFBF7` | luz plena (FAQ, contato) |
-| Areia | `--sand` | `#D4A373` | CTA do herói, WhatsApp flutuante, brilho do retrato e da luz do cursor |
+O pedido foi não cansar. Os textos longos da v1 viraram frases curtas, mas
+sem mudar o sentido nem inventar nada:
 
-## Tipografia
-
-- **Cormorant Garamond** (títulos): serifa clássica, usada principalmente em
-  pesos leves (300) e em itálico nas perguntas de transição.
-- **Plus Jakarta Sans** (corpo): sem serifa, limpa e legível em textos
-  longos.
-
-## Elemento-assinatura — as palavras ocultas
-
-Atrás do título do herói há palavras como *inconsciente*, *desejo*,
-*silêncio* e *angústia*, quase invisíveis no escuro. A lista fica em
-`HIDDEN_WORDS` no [landing.js](landing.js). Cada palavra existe em duas
-camadas:
-
-- **Base**: cor `#1A2B24`, praticamente fundida ao fundo.
-- **Revelação**: branco, escondida por uma `mask` radial. A máscara segue o
-  cursor, então a luz **acende** as palavras por onde passa. Um brilho de
-  areia bem sutil acompanha a máscara.
-
-As palavras flutuam devagar o tempo todo, cada uma com amplitude e duração
-próprias. Quando o cursor chega perto, elas se afastam um pouco, como se
-evitassem ser ditas. As duas camadas recebem os mesmos valores, para que a
-cópia acesa fique sempre exatamente sobre a apagada.
-
-## O amanhecer
-
-O fundo clareia seção a seção. Cada degradê termina na mesma cor em que o
-próximo começa, então não aparece nenhuma emenda:
-
-```
-Herói            noite        #0F1713 → #1A2B24
-Pergunta 1       noite        #0F1713 → #1A2B24
-Sobre            #1A2B24 → #2E5E4E
-Psicanálise      #2E5E4E → #5A7560 → #82927E
-Por onde começar #82927E → #B9C2B2 → #FAF3E0   ← o dia nasce aqui
-Dúvidas          #FAF3E0 → #FDFBF7
-Pergunta 2       #FDFBF7
-Contato          #FDFBF7
-```
-
-Duas frases em itálico funcionam como respiros entre os blocos: *"O que você
-anda repetindo sem saber por quê?"* ainda na noite e *"O que você já sabe,
-mas ainda não disse em voz alta?"* já na luz.
-
-A navbar aparece depois de 60 px de rolagem com fundo de vidro escuro. A
-partir de 1,5 altura de tela, ela passa para o vidro claro com texto verde.
-Essa lógica fica em `navbarScroll` no [landing.js](landing.js).
-
-## Movimento e hover
-
-- **Entrada do herói**: rótulo, título, subtítulo, botões e nota sobem em
-  sequência, com desfoque se dissipando (`fade-in-up`).
-- **Formas flutuantes**: manchas desfocadas que respiram ao fundo do herói,
-  do "Sobre", da "Psicanálise" e do contato.
-- **Entradas no scroll** (`IntersectionObserver`). Todas usam a mesma curva
-  de desaceleração (`--ease-out`) e saem de um leve desfoque:
-  - `.reveal`: o bloco sobe e entra em foco. `data-delay` (1–5) atrasa a
-    entrada.
-  - `.reveal--left` / `.reveal--right`: entra pela lateral. No "Sobre", o
-    texto vem da esquerda e o retrato da direita.
-  - `.reveal-group`: os filhos entram um a um (cards de atendimento, cards de
-    temas, números do "Sobre", perguntas do FAQ). Essa entrada usa
-    `animation`, e não `transition`, para não atrasar o hover dos cards.
-  - `.reveal-words`: as duas frases de transição aparecem palavra por
-    palavra.
-- **Motivos em faixa**: em "Por que procurar psicanálise?", os motivos correm
-  da direita para a esquerda em loop contínuo, ocupando a largura da tela,
-  com as bordas esmaecendo. O JS repete os motivos até cobrir a tela e
-  duplica o conjunto, então o loop não tem emenda em nenhuma largura. A
-  velocidade (`SPEED`, em px/s) fica em `reasonsMarquee` no
-  [landing.js](landing.js). Em telas com mouse, a faixa pausa com o cursor em
-  cima.
-- **Carrossel "Por onde começar" (só no mobile, abaixo de 768 px)**: os cards
-  rolam na horizontal com encaixe (`scroll-snap`). O trilho vai até a borda
-  da tela, mas o primeiro card fica alinhado ao conteúdo, e o card seguinte
-  aparece cortado na borda, mostrando que dá para rolar. Funciona com toque,
-  setas na tela, setas do teclado (com o trilho em foco) e arrastando com o
-  mouse. Uma barra mostra a posição. A partir de 768 px, os cards viram uma
-  grade de 2 colunas (3 a partir de 1024 px) e as setas somem.
-- **Menu mobile**: abre como um círculo de luz que nasce do botão do menu e
-  toma a tela (`clip-path`). Em seguida, o nome, o botão de fechar e os links
-  entram em sequência. Fecha com o X, com `Esc` ou ao tocar num link, e trava
-  a rolagem da página enquanto está aberto.
-- **Hover**: os botões preenchem do centro para fora, os cards de "Por onde
-  começar" sobem levemente e ganham sombra, os motivos ganham tom de areia e
-  a seta do "Voltar ao topo" gira.
-- **FAQ**: acordeão de um item aberto por vez. A resposta abre com transição
-  de altura e sai do desfoque.
-
-## WhatsApp
-
-- No herói, o CTA principal "Quero conversar".
-- Em **Por onde começar**, cada tema tem um botão com uma mensagem já escrita
-  sobre aquele assunto.
-- Um botão flutuante aparece depois do herói e some quando o contato está na
-  tela, onde fica o botão grande. Em telas com mouse, ele mostra o rótulo ao
-  passar o cursor.
-
-## Responsivo e acessibilidade
-
-- Coluna única no celular. A partir de 640 px, os cards de atendimento
-  passam para 2 colunas. "Por onde começar" é carrossel abaixo de 768 px e
-  grade a partir daí (2 colunas, 3 a partir de 1024 px).
-- Abaixo de 768 px, os links da navbar dão lugar a um menu de tela cheia, com
-  `aria-expanded` no botão e foco levado para dentro e de volta.
-- Com `prefers-reduced-motion`, tudo fica estático e visível: sem entradas,
-  sem formas flutuantes, sem deriva das palavras e sem a animação do menu. Os
-  motivos voltam a ser uma lista centralizada que quebra linha, e o carrossel
-  rola sem animação.
-- A luz das palavras depende do cursor. No toque, as palavras continuam
-  presentes, mas ficam praticamente invisíveis.
-- Para quem está em crise, o FAQ indica o CVV (188) e o SAMU (192).
-
-## SEO e compartilhamento
-
-- **Título e descrição**: começam pelo que as pessoas buscam ("Psicólogo em
-  Natal e online") e cabem no limite exibido pelo Google (cerca de 60 e 155
-  caracteres).
-- **`<h1>`**: inclui o rótulo "Psicólogo clínico · Natal, RN" junto da frase
-  do herói, para que a profissão e a cidade façam parte do título principal.
-  O visual não muda.
-- **Miniatura no WhatsApp**: tags Open Graph (`og:*`) e Twitter Card
-  apontando para `assets/og-image.jpg` (1200×630, cerca de 60 KB, abaixo do
-  limite de cerca de 300 KB do WhatsApp). As URLs são absolutas, em https,
-  como o WhatsApp exige.
-- **Dados estruturados** (JSON-LD no `<head>`): `Person` (Lucas, CRP, áreas,
-  Instagram), `ProfessionalService` (atendimento em Natal, online e no
-  exterior), `WebSite` e `FAQPage` com as 7 perguntas da página.
-- **Outros**: `canonical`, `robots`, `theme-color`, favicon (incluindo o de
-  48 px que o Google mostra nos resultados), ícone para iPhone,
-  `robots.txt`, `sitemap.xml` com a foto e um `<main>` envolvendo o
-  conteúdo.
-
-**Depois de publicar:**
-1. Teste a prévia em https://developers.facebook.com/tools/debug/. O
-   WhatsApp usa os mesmos dados, e "Scrape Again" força a atualização.
-2. O WhatsApp guarda a prévia de um link em cache. Se ela aparecer antiga,
-   teste com `https://psicologo-lucas.com/?v=2`.
-3. Cadastre o site no [Google Search Console](https://search.google.com/search-console)
-   e envie o `sitemap.xml`. Os dados estruturados podem ser validados em
-   https://search.google.com/test/rich-results.
-4. O que mais pesa para busca local ("psicólogo em Natal") é um **Perfil
-   da Empresa no Google** (Google Maps) apontando para este site.
+- **Sobre**: de 3 parágrafos para 1 frase e uma afirmação em destaque
+  ("Não trabalho com conselhos nem fórmulas. *Trabalho com a sua palavra.*").
+- **Psicanálise**: a citação de Freud virou o elemento principal, em tamanho
+  grande; o método ficou em 1 frase.
+- **Modalidades e temas**: cada descrição tem uma linha.
+- **FAQ**: as respostas continuam **iguais à v1 e ao JSON-LD**, porque o
+  Google exige que os dados estruturados correspondam ao que está visível.
+  Ficam escondidas no acordeão, então não pesam na leitura.
 
 ---
 
-## Páginas de temas (`/paginas`)
+## 2. Direção de arte
 
-Uma página por tema de atendimento, para aparecer em buscas mais
-específicas do que "psicólogo em Natal", que é muito concorrida:
+### Paleta (igual à v1)
 
-| Tema | Endereço | Busca que a página mira |
+| Papel | Variável | Hex |
 |---|---|---|
-| Viver fora do Brasil | `/paginas/psicologo-brasileiro-no-exterior/` | psicólogo brasileiro online no exterior |
-| LGBTQIAPN+ | `/paginas/psicologo-lgbt-natal/` | psicólogo LGBT em Natal / online |
-| Relacionamentos | `/paginas/psicologo-relacionamentos-natal/` | psicólogo para relacionamentos em Natal |
-| Depressão e autoestima | `/paginas/psicologo-depressao-natal/` | psicólogo para depressão em Natal |
-| Luto e perdas | `/paginas/psicologo-luto-natal/` | psicólogo para luto em Natal |
+| Noite | `--night` | `#0F1713` |
+| Noite 2 | `--night-2` | `#142019` |
+| Meia-noite | `--midnight` | `#1A2B24` |
+| Floresta | `--forest` | `#2E5E4E` |
+| Musgo | `--moss` | `#5A7560` |
+| Sálvia | `--sage` | `#82927E` |
+| Oliva | `--olive` | `#B9C2B2` |
+| Alabastro | `--alabaster` | `#FAF3E0` |
+| Creme | `--cream` | `#FDFBF7` |
+| Luz | `--sand` | `#D9C584` |
+| Luz clara | `--sand-soft` | `#EDE1AE` |
+| Luz funda | `--sand-deep` | `#9C8848` |
+
+A cor de destaque é a **luz** (`--sand`). O primeiro rascunho do v2 usava a
+areia da v1 (`#D4A373`), mas ela puxava para o laranja e destoava dos
+verdes. Ela foi trocada por um **dourado pálido puxado para o oliva**
+da mesma família da sálvia, que lembra luz de vela ou de lua em vez de
+cobre. Um primeiro ajuste (`#CBBE91`) ficou apagado demais; o tom final
+(`#D9C584`) mantém o matiz, mas é mais saturado e mais claro, para ter
+contraste sobre a noite (cerca de 11:1 contra `#0F1713`). A borda do sol
+(`--sand-deep`) é mais escura, para ele não sumir sobre o creme. Os tons citados como "areia" abaixo são essa cor. Para
+ajustar, mude `--sand`, `--sand-soft`, `--sand-deep` e `--sand-rgb` (o mesmo
+tom em R, G, B, usado nas transparências) no topo do `style.css`, e a cor
+das partículas em `drawDust()` no `main.js`.
+
+Ela é a cor da luz: o ponto que pulsa no herói, o brilho das palavras
+reveladas, o itálico dos títulos no escuro, o sol. No claro, o itálico dos
+títulos passa para **floresta**, para manter o contraste.
+
+### O amanhecer seção a seção
+
+Cada degradê termina na cor em que o próximo começa, então não há emenda:
 
 ```
-paginas/paginas.css           estilo compartilhado pelas 5 páginas
-paginas/grain.svg             textura de grão (arquivo próprio: o filtro usa
-                              uma referência interna que não funciona embutida
-                              no CSS)
-paginas/<tema>/index.html     uma pasta por tema (o endereço termina em /)
+Herói              #0F1713
+Pergunta 1         #0F1713 → #142019
+O Encontro         #142019 → #1A2B24 → #2E5E4E
+O Desvelar         #2E5E4E → #3D6655 → #5A7560
+Motivos            #5A7560 → #82927E
+Por onde começar   #82927E → #B9C2B2 → #FAF3E0   ← o dia nasce aqui
+Dúvidas            #FAF3E0 → #FDFBF7
+Pergunta 2         #FDFBF7
+O Despertar        #FDFBF7 + brilho de areia que cresce com o sol
 ```
 
-- **Visual**: o conceito da home em pequeno, em três tempos de luz:
-  1. **Herói (noite → verde claro), num elemento só.** Duas camadas de
-     fundo: a noite, de cima até o verde floresta, e embaixo uma faixa de
-     altura fixa (`--dawn`, menor no celular) que vai do floresta ao verde
-     claro `--mist` (`#DCE4D6`), com ~15 paradas. A faixa é medida a partir
-     de baixo, então nunca fica texto sobre ela. Como é tudo um elemento
-     só, não há emenda.
-  2. **1ª seção em verde claro liso**, abrindo com uma pergunta curta em
-     itálico, uma por tema.
-  3. **2ª seção com um degradê longo** do verde claro ao creme. Da 3ª em
-     diante, tudo creme, separado por linhas finas.
+Cada seção declara `data-theme="dark"` ou `"light"`. Isso troca as variáveis
+de tinta (`--ink`, `--ink-soft`, `--line`, `--accent`) e é lido pelo JS para
+trocar o tema da navegação, do cursor e da cor da barra do navegador
+(`theme-color`).
 
-  Um grão de filme fixo esconde qualquer banda. No desktop, os títulos ficam
-  à esquerda e o texto à direita. A chamada final fica sobre um brilho
-  dourado, sem bloco escuro. O destaque usa o dourado da v2
-  (`--light: #D9C584`), não a areia laranja. O WhatsApp flutuante fica fixo
-  no canto inferior direito, com a mensagem do tema.
-- **Estrutura igual em todas**: herói, pergunta, texto, "o que costuma
-  trazer alguém", como a análise trabalha com o tema, "Como funciona",
-  perguntas, chamada final e outros temas. Cada uma tem título e descrição próprios (até ~60 e ~155
-  caracteres), H1 com o termo de busca e o botão do WhatsApp com a mesma
-  mensagem pronta do card da home.
-- **O texto de cada página é diferente**, de propósito. Páginas quase iguais
-  trocando só o nome do tema o Google trata como conteúdo duplicado.
-- **SEO**:
-  - título (até ~60 caracteres) e descrição (até ~155) únicos;
-  - `canonical` igual ao `og:url`, Open Graph com `og:image:type` e
-    Twitter Card;
-  - um único H1 com o termo de busca e títulos de seção específicos ("Perguntas
-    sobre terapia para o luto.", e não "Perguntas frequentes.");
-  - entrada no `sitemap.xml`.
-- **Autoria visível**: em "Como funciona o atendimento" há um cartão com
-  foto, nome, CRP e link para "Sobre". Saúde mental é um tema "YMYL", em que
-  o Google pesa quem está por trás do conteúdo. O avatar é um recorte leve
-  (`assets/img/lucas-santos-avatar-240.{webp,jpg}`, ~5 KB).
-- **Dados estruturados (JSON-LD) completos em cada página**: `WebPage`
-  (com `mainEntity`, `primaryImageOfPage` e `dateModified`), `Service` (o
-  tema, com `areaServed` e `provider`), `Person` e `BreadcrumbList`. Os
-  `@id` são os mesmos da home, então o Google entende que é a mesma pessoa e
-  o mesmo site. A home, por sua vez, lista os 5 serviços em
-  `hasOfferCatalog`, cada um com a URL da sua página.
-- **FAQ sem `FAQPage`**: desde 2023 o Google só mostra o FAQ expandido para
-  sites governamentais e de saúde muito conhecidos, então nas páginas de tema
-  isso só daria trabalho de manutenção.
-- **Links internos**: cada card da home tem "Saiba mais", o rodapé da home
-  lista os 5 temas e cada página aponta para as outras 4 e para a home.
-- **Sem JS**: as perguntas usam `<details>`, que abre e fecha nativamente.
-- **Cuidados de ética profissional**: os textos não prometem resultado e
-  não usam "especialista" (título regulado pelo CFP). A página de depressão
-  destaca o CVV, e a do exterior orienta a procurar a emergência local.
+### Tipografia
 
-**Para criar um tema novo**: copie uma pasta, troque o texto, o `<title>`, a
-`description`, o `canonical`, o `og:url`, os `@id`/URLs do JSON-LD e a
-mensagem do WhatsApp. Depois acrescente o link no card e no rodapé da home,
-em "Outros temas" das outras páginas, no `hasOfferCatalog` do JSON-LD da home
-e no `sitemap.xml`.
+- **Cormorant Garamond 300** em tamanho de cartaz (o título do herói chega a
+  ~134 px) e **itálico** como voz interior: a segunda metade de cada título,
+  as perguntas, as palavras ocultas.
+- **Plus Jakarta Sans** para corpo, rótulos e números. Os rótulos são
+  pequenos, em caixa alta e espaçados, com um índice em itálico (`01 ——`).
 
-**Depois de publicar**: valide uma página em
-https://search.google.com/test/rich-results e https://validator.schema.org/,
-e peça a indexação das 5 URLs no Search Console (Inspeção de URL → Solicitar
-indexação).
+### Forma
 
-### Rótulos com termos de busca na home
-
-Os rótulos das seções (O Encontro, O Desvelar…) agora ficam **dentro do
-`<h2>`** e levam o termo de busca, por exemplo "O Encontro · Psicólogo
-clínico em Natal". O visual não mudou, mas os títulos da página passaram a
-dizer ao Google do que cada seção trata.
+- **Arco** no retrato (topo semicircular): uma janela, uma porta, o lugar por
+  onde a luz entra. Uma moldura de areia deslocada acompanha o arco.
+- **Círculos** para tudo que é ação (botão do herói, setas dos temas, ícones
+  do FAQ, sol): a forma do sol se repete nos controles.
+- **Grão de filme** fixo sobre a página (SVG `feTurbulence` em
+  `grain.svg`, opacidade 7%; precisa ser arquivo próprio porque o filtro
+  usa uma referência interna `#n`, que embutida no CSS vira uma requisição
+  quebrada), que tira a cara de "digital liso" e dá textura à noite.
 
 ---
 
-## Onde trocar os dados
+## 3. Seções e efeitos
 
-Não existe mais objeto central de configuração, então tudo fica direto no
-[index.html](index.html):
+### Abertura — o olho que se abre
+Só CSS, não depende do JS. Uma linha de luz (areia → creme) se estende no
+centro, e duas "pálpebras" cor de noite se afastam para cima e para baixo. Em
+~2 s a camada some (`visibility: hidden`) e o título do herói começa a subir.
 
-- **WhatsApp**: o número `5584920013718` aparece em 9 links `wa.me` (herói,
-  6 temas, contato e botão flutuante), cada um com seu próprio `?text=`. Para
-  trocar o número, faça uma busca e substituição no arquivo. Atualize também
-  o `telephone` no JSON-LD do `<head>` (formato `+55-84-...`).
-- **E-mail, Instagram, CRP, cidade**: no bloco `CONTACT` e no rodapé, e
-  também no JSON-LD do `<head>`.
-- **FAQ**: se mudar uma pergunta ou resposta na página, mude igual no
-  `FAQPage` do JSON-LD. O Google exige que os dados estruturados
-  correspondam ao que está visível na página.
-- **Domínio**: se mudar o `CNAME`, troque `psicologo-lucas.com` no `<head>`
-  (canonical, `og:*`, `twitter:*`, JSON-LD), no `robots.txt` e no
-  `sitemap.xml`.
-- **Miniatura de compartilhamento**: substitua `assets/og-image.jpg` por
-  outra imagem de 1200×630, de preferência com menos de 300 KB.
-- **Foto**: `assets/img/lucas-santos-{800,1200}.{webp,jpg}`. Mantenha os
-  quatro arquivos, com proporção próxima de 4:5. O enquadramento é ajustado
-  em `.about-portrait` (`object-position`).
-- **Palavras ocultas**: `HIDDEN_WORDS` no [landing.js](landing.js), com texto,
-  posição (`x`, `y` em %) e tamanho.
+### 00 · Noite (herói)
+- **Palavras ocultas** (`HIDDEN_WORDS` no `main.js`): cada palavra existe em
+  duas camadas. A de baixo é quase da cor do fundo. A de cima é creme com
+  brilho de areia, recortada por uma `mask-image` radial que segue a
+  lanterna. As palavras **flutuam** (CSS) e **se afastam da luz** (JS), como
+  se evitassem ser ditas.
+- **Lanterna**: com mouse, segue o cursor com suavização. **No celular**, ela
+  vaga sozinha pelo escuro numa curva lenta (Lissajous). Tocar e arrastar
+  puxa a luz para o dedo, e ela volta a vagar 2,6 s depois. Assim o efeito
+  principal também existe no toque, o que na v1 não acontecia.
+- **Poeira de luz**: `<canvas>` com 46 a 90 partículas subindo devagar. Perto
+  da lanterna elas brilham mais e crescem. O canvas só é desenhado enquanto o
+  herói está na tela.
+- **Título**: cada palavra sobe de dentro de uma máscara, com leve rotação e
+  atraso em cascata.
+- **CTA**: botão magnético. O preenchimento creme nasce do ponto exato por
+  onde o cursor entrou, e o texto rola para cima.
+
+### Pergunta 1 — "O que você anda *repetindo*…"
+As palavras vão de 14% a 100% de opacidade conforme a rolagem. A palavra
+**repetindo** tem dois contornos fantasmas (`::before`/`::after`) que
+deslizam em loop: a repetição vista na própria tipografia.
+
+### 01 · O Encontro
+- **Retrato que vem à luz**: duas cópias da foto. A de baixo é escura e
+  dessaturada, puxada para o verde. A de cima, colorida, é revelada por uma
+  máscara radial cujo raio cresce com a rolagem. Com mouse, o centro da luz
+  segue o cursor, como uma lâmpada de leitura.
+- **Contador**: o ano anda de 2000 até 2023 quando o bloco aparece.
+
+### 02 · O Desvelar
+- A **citação de Freud** em itálico grande acende palavra por palavra.
+- **Cards de atendimento**: com o cursor em cima, uma luz de areia segue o
+  mouse dentro do card, uma linha se desenha no topo e o ícone se redesenha
+  (`stroke-dashoffset`).
+
+### Motivos
+Duas faixas em **sentidos opostos**. Elas **aceleram com a velocidade da
+rolagem** e desaceleram até quase parar com o cursor em cima. O JS clona os
+itens até cobrir a largura e duplica o conjunto, então o loop não tem emenda
+em nenhuma tela. Com o cursor, cada motivo vira um selo de areia com um leve
+giro elástico.
+
+### 03 · Por onde começar
+Lista editorial em vez de cards. Cada linha abre o WhatsApp com a mensagem
+pronta do tema (as mesmas da v1). Com o cursor, uma **cortina floresta sobe
+de baixo**, o texto vira creme, o título desliza e a seta gira 45° dentro de
+um círculo de areia. O cursor personalizado mostra **"Conversar"**. No
+celular, a descrição fica sempre visível.
+
+### 04 · Dúvidas
+Duas colunas no desktop, com o título fixo (`position: sticky`) enquanto as
+perguntas rolam. O acordeão abre com `grid-template-rows: 0fr → 1fr`, que
+anima a altura real sem medir nada no JS. A resposta sai do desfoque, e o
+`+` gira e vira `−` dentro de um círculo floresta. A nota do CVV (188) e do
+SAMU (192) continua no lugar.
+
+### Pergunta 2 — "…em voz alta?"
+Mesma mecânica da pergunta 1, mas cada palavra também **sai do desfoque**
+(`filter: blur`): o que estava abafado fica nítido.
+
+### 05 · O Despertar
+- **O sol é o botão.** Um disco de areia nasce atrás de uma linha de
+  horizonte (o contêiner corta tudo abaixo dela) conforme a seção entra na
+  tela. Em volta, o texto "Chamar no WhatsApp" gira num `textPath` circular,
+  mais rápido com o cursor em cima, e o disco é magnético.
+- O fundo da seção ganha um brilho de areia proporcional à altura do sol
+  (`--sun`).
+- O **"Voltar à noite"** leva de volta ao topo, fechando o ciclo.
+
+### Globais
+- **Navegação**: relógio e capítulo no centro. Ela se esconde ao rolar para
+  baixo, volta ao rolar para cima e troca de tema conforme a seção.
+- **Menu em tela cheia**: abre como um círculo de luz que nasce do botão
+  (`clip-path`), e os links entram em cascata. Com o cursor em um link, os
+  outros apagam e o link ativo desliza em itálico. Fecha com `Esc`, com o
+  botão ou com um link. Enquanto aberto, o resto da página fica `inert` e o
+  `Tab` circula só dentro do menu.
+- **Cursor personalizado** (só em telas com mouse): um ponto e um anel que o
+  segue com atraso. Sobre links, o anel encolhe. Sobre ações com
+  `data-cursor`, vira um círculo de areia com um rótulo (WhatsApp,
+  Conversar, Enviar, Luz, Menu, Noite). O anel troca de cor no claro.
+- **Links** com sublinhado que se apaga para a direita e se redesenha da
+  esquerda.
+- **WhatsApp flutuante**: aparece depois do herói e some quando o sol entra
+  na tela. Tem uma onda de "ping" e, com o cursor em cima, abre o rótulo
+  "Quero conversar".
+
+---
+
+## 4. Técnicas
+
+- **Um único laço `requestAnimationFrame`** move lanterna, poeira, palavras,
+  cursor, faixas e retrato. O que depende só da rolagem (frases, sol,
+  relógio, tema, WhatsApp) roda apenas quando houve `scroll`.
+- **`IntersectionObserver`** para as entradas (títulos, blocos curtos,
+  contador) e para pausar o herói e as faixas fora da tela.
+- **Split de texto sem biblioteca**: `splitWords()` percorre os nós,
+  preserva `<em>`, `<br>` e `&nbsp;` (o `&nbsp;` segura pares como
+  "escutar&nbsp;isso" contra viúvas) e embrulha cada palavra em `<span>`s
+  comuns, que o leitor de tela continua lendo como uma frase só.
+- **Máscaras CSS** (`mask-image: radial-gradient(...)`) controladas por
+  variáveis (`--lx`, `--ly`, `--lr`, `--r`, `--px`, `--py`) para todos os
+  efeitos de "acender".
+- **Propriedades de transformação independentes**: o sol usa `translate`
+  para nascer e `transform` para o magnetismo, então os dois não brigam.
+- **`grid-template-rows`** animável para o acordeão.
+- **`clip-path: circle()`** para o menu.
+- **SVG `textPath`** com `textLength` para o texto circular do sol fechar a
+  volta exata.
+- **Abertura em CSS puro**: se o JS falhar, a página continua inteira e
+  legível (os estados escondidos só valem com a classe `.js` no `<html>`).
+- No celular, a barra do navegador muda a altura da tela ao rolar. O
+  `resize` só remede tudo quando a **largura** muda, para não dar solavancos.
+- **Fontes hospedadas no próprio site** (`assets/fonts`, arquivos variáveis
+  do subconjunto latino, que cobre todos os acentos do português) e
+  pré-carregadas no `<head>`. Vindas do Google Fonts, elas chegavam depois do
+  primeiro desenho e o título do herói "pulava" ~120 px ao trocar de fonte
+  (salto de layout de 0,265). Agora chegam antes: salto zero e conteúdo
+  principal na tela bem mais cedo.
+- **A lanterna do herói se move só por `transform`** (posição e escala, via
+  `--lx`, `--ly` e `--ls`). Antes ela usava `left`, `top` e largura, e cada
+  quadro contava como salto de layout.
+
+---
+
+## 5. Mobile
+
+- Mobile primeiro: coluna única, botão do herói em largura total, alvos de
+  toque com no mínimo 44 px, `100svh` no herói e `safe-area-inset` no
+  WhatsApp e no rodapé.
+- As palavras ocultas encolhem (`--hws: .62`) e a lanterna vaga sozinha,
+  então o herói tem vida sem cursor. A dica muda para **"Toque e arraste no
+  escuro"**.
+- O cursor personalizado, a luz dos cards e o magnetismo só existem com
+  `(hover: hover) and (pointer: fine)`. No toque, cada controle responde com
+  um `:active` (escala).
+- Testado sem rolagem horizontal em 390 e 1440 px.
+
+## 6. Acessibilidade
+
+- Link "Pular para o conteúdo", foco visível em areia, `aria-expanded` no
+  menu e no FAQ, `role="region"` nas respostas, `inert` no menu aberto.
+- Hierarquia `h1 → h2 → h3` contínua. A foto tem `alt`; a cópia iluminada é
+  `aria-hidden`.
+- **`prefers-reduced-motion`**: sem abertura, sem grão, sem poeira, sem
+  deriva. Títulos, frases e retrato aparecem já revelados, o sol já nasceu e
+  as faixas viram uma lista centralizada que quebra linha.
+- Contraste: no claro, o texto usa a noite (`#0F1713`), não a floresta. As
+  pílulas dos motivos têm fundo próprio, para ler bem sobre a sálvia.
+
+## 7. SEO
+
+O guia completo (o que foi feito e o que fazer fora do site, como o Perfil
+da Empresa no Google e o Search Console) está em `SEO.md` / `SEO.pdf`.
+
+**No site:**
+- **Home**: título e descrição com "psicólogo" e "Natal" (até ~60 e ~155
+  caracteres), `canonical`, Open Graph completo e Twitter Card.
+- **Os rótulos das seções ficam dentro dos `<h2>`** e levam os termos de
+  busca ("O Encontro · Psicólogo clínico em Natal", "O Desvelar · Psicanálise
+  presencial e online"…). O rótulo é um `<span class="eyebrow">` e o título
+  um `<span class="h2" data-split>`, dentro de `<h2 class="h2-group">`. O
+  visual é o mesmo de sempre.
+- **Dados estruturados (JSON-LD) na home**: `Person`, `ProfessionalService`
+  (com `hasOfferCatalog`, que lista os 5 serviços e a URL de cada página),
+  `WebSite` e `FAQPage`. **O FAQ do JSON-LD precisa ser idêntico ao FAQ
+  visível**: se mudar uma pergunta ou resposta, mude nos dois lugares.
+- **Páginas de tema**: título, descrição, `canonical` e Open Graph próprios,
+  e JSON-LD com `WebPage`, `Service`, `Person` e `BreadcrumbList` (mesmos
+  `@id` da home).
+- **Desempenho**: ~215 KB na home e ~140 KB nas páginas, salto de layout
+  zero.
+- `sitemap.xml` com a home e as 5 páginas; `robots.txt` aponta para ele.
+
+### A v1 fica fora do Google
+
+- **Todo HTML de `/v1/`** (a home e as 5 páginas simples) tem
+  `<meta name="robots" content="noindex, nofollow, noarchive">` e **não tem
+  `canonical`, `og:url` nem dados estruturados**, para não competir com o
+  site oficial.
+- **Nada aponta para a v1**: nenhuma página oficial tem link para `/v1/`, e
+  ela não está no `sitemap.xml`.
+- **No `robots.txt`**, só os arquivos da v1 que não são páginas ficam
+  bloqueados (`/v1/*.css`, `*.js` e `*.svg`). As páginas HTML **não** podem
+  ser bloqueadas, senão o Google não consegue abri-las para ler o `noindex`,
+  e a URL poderia aparecer mesmo assim se alguém publicasse o link.
+- `v1/README.md` fica fora do site pelo `_config.yml`.
+- A v1 continua funcionando em https://psicologo-lucas.com/v1/ para consulta.
+
+### Endereços antigos da prévia (`/v2/...`)
+
+A pasta `v2/` só tem redirecionamentos: cada endereço antigo da prévia
+(`/v2/` e as 5 páginas) leva ao endereço oficial correspondente, com
+`canonical` apontando para ele. Assim, quem recebeu o link da prévia não cai
+numa página de erro.
+
+### Páginas de tema (`paginas`)
+
+Os 5 temas de atendimento (relacionamentos, depressão e autoestima,
+brasileiros no exterior, luto e perdas, LGBTQIAPN+), desenhados com a mesma
+linguagem da home. Cada página usa o `style.css` e o `main.js` da raiz, e o
+script ignora o que não existe na página (o retrato, por exemplo).
+
+| Momento | Na página de tema |
+|---|---|
+| Noite (herói) | Lanterna, poeira de luz e **palavras ocultas do próprio tema** (`data-words` no `#wordsBase`; no luto: saudade, ausência, despedida…). Título entrando palavra por palavra e botão magnético. Sem a abertura do "olho", que fica só na home. |
+| Pergunta | A pergunta do tema ("O que ficou quando aquilo acabou?") acende com a rolagem. |
+| 01 · Escuta | Título e texto lado a lado. "O que costuma trazer alguém" vira as **duas faixas em sentidos opostos** da home, que aceleram com a rolagem. |
+| 02 · Desvelar | Como a análise trabalha. No luto, a citação de Freud acende palavra por palavra. |
+| 03 · Aurora | "Como funciona o atendimento": cartão do Lucas (foto quadrada de cantos arredondados) e os **cards com a luz que segue o cursor**. |
+| 04 · Amanhecer | O dia nasce no fundo (sálvia → oliva → alabastro → creme). FAQ com o acordeão da home. |
+| 05 · Despertar | **O sol nasce e é o botão do WhatsApp.** Embaixo, os outros temas e "Voltar à noite". |
+
+Tem também o relógio da noite com os capítulos próprios da página, o cursor
+personalizado, o WhatsApp flutuante e o **menu em tela cheia com os 5
+temas**, com o atual em itálico.
+
+Na home, em "Por onde começar", **a linha inteira de cada tema leva à
+página do tema**: um link "esticado" (`.topic-link`) cobre a linha, e o
+cursor mostra "Ler". **O círculo à direita** (`.topic-go.topic-wa`, acima do
+link esticado) tem o ícone do WhatsApp e abre a conversa com a mensagem
+pronta do tema. "Ainda não tem nome", que não tem página, abre o WhatsApp
+pela linha toda. Os temas também aparecem no **menu em tela cheia**
+(`.menu-topics`) e na seção de contato.
+
+**Para criar um tema novo**: copie uma pasta de `paginas/`, troque o texto,
+o `<title>`, a `description`, o `canonical`, o `og:url`, os `@id`/URLs do
+JSON-LD, as palavras ocultas (`data-words`) e a mensagem do WhatsApp. Depois
+acrescente o tema na home (linha em "Por onde começar", menu e contato), no
+menu e em "Outros temas" das outras páginas, no `hasOfferCatalog` do JSON-LD
+da home e no `sitemap.xml`.
+
+---
+
+## 8. Onde trocar os dados
+
+- **WhatsApp**: `5584920013718` aparece nos links `wa.me` (herói, 6 temas,
+  sol e botão flutuante), cada um com seu `?text=`. Faça uma busca e
+  substituição e atualize o `telephone` do JSON-LD.
+- **E-mail, Instagram, CRP**: seção `#contato`, rodapé, menu e JSON-LD.
+- **FAQ**: se mudar uma resposta, mude igual no `FAQPage` do JSON-LD.
+- **Palavras ocultas**: `HIDDEN_WORDS` no `main.js`, com texto, posição
+  (`x`, `y` em %) e tamanho (`s`, em rem).
+- **Relógio**: em `updateNav()` no `main.js`, `p * 420` são os minutos da
+  noite (420 = 7 h). Os nomes dos capítulos vêm do atributo `data-chapter`
+  de cada seção.
+- **Velocidade das faixas**: `data-speed` (px/s) e `data-dir` (`-1` ou `1`)
+  em cada `.marquee`.
+- **Cores**: o bloco `:root` no topo do `style.css`.
+- **Rótulos do cursor**: o atributo `data-cursor` de cada link ou botão.
