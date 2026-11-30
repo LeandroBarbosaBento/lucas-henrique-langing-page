@@ -138,10 +138,23 @@ const WORD_NODES = (function generateWords() {
   const toggle = document.getElementById('navToggle');
   const menu = document.getElementById('mobileMenu');
   const close = document.getElementById('mobileClose');
-  toggle.addEventListener('click', () => menu.classList.add('open'));
-  close.addEventListener('click', () => menu.classList.remove('open'));
-  menu.querySelectorAll('.mobile-link').forEach(link => {
-    link.addEventListener('click', () => menu.classList.remove('open'));
+  const links = menu.querySelectorAll('.mobile-link');
+  links.forEach((link, i) => link.style.setProperty('--i', i));
+
+  function setOpen(open, { restoreFocus = true } = {}) {
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-hidden', String(!open));
+    toggle.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('menu-open', open);
+    if (open) requestAnimationFrame(() => close.focus());
+    else if (restoreFocus) toggle.focus();
+  }
+
+  toggle.addEventListener('click', () => setOpen(true));
+  close.addEventListener('click', () => setOpen(false));
+  links.forEach(link => link.addEventListener('click', () => setOpen(false, { restoreFocus: false })));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) setOpen(false);
   });
 })();
 
@@ -171,8 +184,38 @@ const WORD_NODES = (function generateWords() {
   });
 })();
 
-/* === SCROLL REVEAL (Intersection Observer) === */
+/* === SCROLL REVEAL (Intersection Observer) ===
+   .reveal-group: numera os filhos (--i) para entrarem em sequência.
+   .reveal-words: quebra o texto em palavras (mantendo os <br>). */
 (function scrollReveal() {
+  document.querySelectorAll('.reveal-group').forEach(group => {
+    [...group.children].forEach((child, i) => child.style.setProperty('--i', i));
+  });
+
+  document.querySelectorAll('.reveal-words').forEach(el => {
+    let i = 0;
+    [...el.childNodes].forEach(node => {
+      if (node.nodeType !== Node.TEXT_NODE) return;
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        const span = document.createElement('span');
+        span.className = 'w';
+        span.textContent = part;
+        span.style.setProperty('--i', i++);
+        frag.appendChild(span);
+      });
+      node.replaceWith(frag);
+    });
+  });
+
+  const targets = document.querySelectorAll('.reveal, .reveal-group, .reveal-words');
+  if (REDUCED_MOTION || !('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('in-view'));
+    return;
+  }
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -180,9 +223,138 @@ const WORD_NODES = (function generateWords() {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.15, rootMargin: '0px 0px -100px 0px' });
+  }, { threshold: 0.15, rootMargin: '0px 0px -80px 0px' });
 
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  targets.forEach(el => observer.observe(el));
+})();
+
+/* === MOTIVOS EM FAIXA (da direita para a esquerda) ===
+   Repete os motivos até um grupo cobrir a largura da faixa e então duplica o
+   grupo inteiro: o CSS desloca o trilho -50% em loop, sem emenda visível.
+   A velocidade é constante em px/s, qualquer que seja a largura da tela. */
+(function reasonsMarquee() {
+  const marquee = document.getElementById('reasonsMarquee');
+  if (!marquee) return;
+  if (REDUCED_MOTION) { marquee.classList.add('is-static'); return; }
+
+  const SPEED = 45; // px por segundo
+  const track = marquee.querySelector('.reasons-track');
+  const group = track.querySelector('.reasons-group');
+  const originals = [...group.children];
+  let lastWidth = 0;
+
+  function build() {
+    const width = marquee.clientWidth;
+    if (!width || width === lastWidth) return;
+    lastWidth = width;
+
+    group.replaceChildren(...originals);
+    track.querySelectorAll('.reasons-group[aria-hidden]').forEach(n => n.remove());
+
+    let guard = 0;
+    while (group.offsetWidth < width && guard++ < 10) {
+      originals.forEach(tag => {
+        const copy = tag.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        group.appendChild(copy);
+      });
+    }
+    const twin = group.cloneNode(true);
+    twin.setAttribute('aria-hidden', 'true');
+    track.appendChild(twin);
+    track.style.setProperty('--marquee-dur', (group.offsetWidth / SPEED).toFixed(1) + 's');
+  }
+
+  build();
+  if (document.fonts) document.fonts.ready.then(() => { lastWidth = 0; build(); });
+  let t;
+  window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 200); });
+})();
+
+/* === CARROSSEL "POR ONDE COMEÇAR" ===
+   Rolagem nativa com scroll-snap (toque e trackpad), setas, barra de progresso
+   e arrastar com o mouse no desktop. */
+(function benefitsCarousel() {
+  const track = document.getElementById('benefitsTrack');
+  const prev = document.getElementById('benefitsPrev');
+  const next = document.getElementById('benefitsNext');
+  const bar = document.getElementById('benefitsProgress');
+  if (!track) return;
+
+  function step() {
+    const card = track.querySelector('.benefit-card');
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return card ? card.offsetWidth + gap : track.clientWidth * 0.8;
+  }
+
+  // No desktop o trilho vira grade (CSS) e não rola: sai da ordem de tabulação
+  const isCarousel = () => track.scrollWidth > track.clientWidth + 2;
+
+  function update() {
+    if (isCarousel()) {
+      track.setAttribute('tabindex', '0');
+      track.setAttribute('role', 'region');
+    } else {
+      track.removeAttribute('tabindex');
+      track.removeAttribute('role');
+    }
+    const max = track.scrollWidth - track.clientWidth;
+    const x = track.scrollLeft;
+    prev.disabled = x <= 2;
+    next.disabled = x >= max - 2;
+    const visible = track.clientWidth / track.scrollWidth;
+    bar.style.width = (visible * 100) + '%';
+    bar.style.left = (max > 0 ? (x / max) * (1 - visible) * 100 : 0) + '%';
+  }
+
+  prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
+  next.addEventListener('click', () => track.scrollBy({ left: step() }));
+  track.addEventListener('keydown', e => {
+    if (e.target !== track) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: step() }); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -step() }); }
+  });
+  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  // Arrastar com o mouse. A captura do ponteiro só começa depois de um
+  // movimento real, para não engolir o clique nos botões dos cards.
+  let drag = null;
+  let suppressClick = false;
+  track.addEventListener('dragstart', e => e.preventDefault());
+  track.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !isCarousel()) return;
+    drag = { x: e.clientX, left: track.scrollLeft, moved: false, id: e.pointerId };
+  });
+  track.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) > 6) {
+      drag.moved = true;
+      track.classList.add('dragging');
+      track.setPointerCapture(drag.id);
+    }
+    if (drag.moved) track.scrollLeft = drag.left - dx;
+  });
+  function endDrag() {
+    if (!drag) return;
+    if (drag.moved) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 0);
+      // Volta o snap a partir da posição atual, encaixando no card mais próximo
+      const left = track.scrollLeft;
+      track.classList.remove('dragging');
+      track.scrollLeft = left;
+      track.scrollBy({ left: 0 });
+    }
+    drag = null;
+  }
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  track.addEventListener('click', e => {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
 })();
 
 /* === FLOATING WHATSAPP BUTTON ===

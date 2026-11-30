@@ -15,6 +15,7 @@
   --sand: #D4A373;
   --font-heading: 'Cormorant Garamond', serif;
   --font-body: 'Plus Jakarta Sans', sans-serif;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
 }
 
 /* === RESET === */
@@ -49,19 +50,42 @@ img { display: block; max-width: 100%; }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes word-drift { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); } }
 
-/* === SCROLL REVEAL === */
+@keyframes rise-in { from { opacity: 0; transform: translateY(28px) scale(.98); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* === SCROLL REVEAL ===
+   .reveal          bloco inteiro sobe e sai do desfoque
+   .reveal--left/right  entra pela lateral
+   .reveal-group    os filhos entram um a um (--i definido no JS)
+   .reveal-words    a frase surge palavra por palavra (spans criados no JS) */
 .reveal {
   opacity: 0;
-  transform: translateY(40px);
-  filter: blur(8px);
-  transition: opacity 1s ease, transform 1s ease, filter 1s ease;
+  transform: translateY(32px);
+  filter: blur(6px);
+  transition: opacity 1.1s var(--ease-out), transform 1.3s var(--ease-out), filter 1.1s var(--ease-out);
 }
-.reveal.in-view { opacity: 1; transform: translateY(0); filter: blur(0); }
+.reveal--left { transform: translateX(-36px); }
+.reveal--right { transform: translateX(36px) scale(.97); }
+.reveal.in-view { opacity: 1; transform: none; filter: blur(0); }
 .reveal[data-delay="1"] { transition-delay: .1s; }
 .reveal[data-delay="2"] { transition-delay: .2s; }
 .reveal[data-delay="3"] { transition-delay: .3s; }
 .reveal[data-delay="4"] { transition-delay: .4s; }
 .reveal[data-delay="5"] { transition-delay: .5s; }
+
+/* Animação (e não transição) para não atrasar o hover dos filhos depois da entrada */
+.reveal-group:not(.in-view) > * { opacity: 0; }
+.reveal-group.in-view > * { animation: rise-in 1.1s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 110ms); }
+
+.reveal-words .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(.35em);
+  filter: blur(6px);
+  transition: opacity .9s var(--ease-out), transform 1.1s var(--ease-out), filter .9s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.reveal-words.in-view .w { opacity: 1; transform: none; filter: blur(0); }
 
 /* === BUTTON FILL (center outward) === */
 .btn-fill { position: relative; overflow: hidden; }
@@ -115,17 +139,46 @@ img { display: block; max-width: 100%; }
 .navbar.light-bg .navbar-toggle { color: var(--forest); }
 
 /* === MOBILE MENU === */
+/* Abre como um círculo de luz que nasce do botão do menu (canto superior direito)
+   e se expande pela tela; os links surgem em sequência logo depois. */
 .mobile-menu {
+  --origin: calc(100% - 2.25rem) 2rem;
   position: fixed; inset: 0; z-index: 60;
-  background: rgba(253,251,247,.95);
+  background: rgba(253,251,247,.96);
   backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  display: none; flex-direction: column;
+  display: flex; flex-direction: column;
+  visibility: hidden;
+  clip-path: circle(0% at var(--origin));
+  transition: clip-path .6s cubic-bezier(.65,0,.35,1), visibility 0s linear .6s;
 }
-.mobile-menu.open { display: flex; }
-.mobile-menu-header { display: flex; justify-content: flex-end; padding: 1.5rem; }
-.mobile-close { color: var(--forest); }
+.mobile-menu.open {
+  visibility: visible;
+  clip-path: circle(150% at var(--origin));
+  transition: clip-path .8s cubic-bezier(.65,0,.35,1), visibility 0s;
+}
+.mobile-menu-header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.5rem; }
+.mobile-menu-logo { font-family: var(--font-heading); font-size: 1.5rem; letter-spacing: .05em; color: var(--forest); opacity: 0; transition: opacity .4s ease; }
+.mobile-close { color: var(--forest); padding: .25rem; transform: rotate(-90deg); opacity: 0; transition: transform .6s var(--ease-out), opacity .4s ease; }
+.mobile-menu.open .mobile-menu-logo { opacity: 1; transition-delay: .3s; }
+.mobile-menu.open .mobile-close { transform: none; opacity: 1; transition-delay: .25s; }
 .mobile-menu-links { display: flex; flex-direction: column; align-items: center; gap: 2rem; margin-top: 3rem; }
-.mobile-link { font-family: var(--font-heading); font-size: 1.875rem; color: var(--forest); }
+.mobile-link {
+  position: relative;
+  font-family: var(--font-heading); font-size: 1.875rem; color: var(--forest);
+  opacity: 0; transform: translateY(24px); filter: blur(6px);
+  transition: opacity .25s ease, transform .25s ease, filter .25s ease;
+}
+.mobile-menu.open .mobile-link {
+  opacity: 1; transform: none; filter: blur(0);
+  transition: opacity .6s ease, transform .8s var(--ease-out), filter .6s ease;
+  transition-delay: calc(.3s + var(--i, 0) * 70ms);
+}
+.mobile-link::after {
+  content: ''; position: absolute; left: 50%; bottom: .1em; width: 0; height: 1px;
+  background: var(--sand); transform: translateX(-50%); transition: width .4s var(--ease-out);
+}
+.mobile-link:hover::after, .mobile-link:focus-visible::after { width: 100%; }
+body.menu-open { overflow: hidden; }
 
 /* === HERO === */
 .hero {
@@ -209,15 +262,72 @@ img { display: block; max-width: 100%; }
 .session-card p { font-size: .875rem; color: rgba(255,255,255,.7); line-height: 1.7; }
 .reasons-title { font-family: var(--font-heading); font-weight: 300; font-size: 1.875rem; color: #fff; margin-bottom: .75rem; }
 .reasons-subtitle { color: rgba(255,255,255,.7); margin-bottom: 2.5rem; max-width: 36rem; margin-left: auto; margin-right: auto; }
-.reasons-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
-.reason-tag { padding: .625rem 1.25rem; border-radius: 9999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); color: rgba(255,255,255,.8); font-size: .875rem; }
+/* Faixa de motivos: ocupa a largura toda da tela e corre da direita para a esquerda.
+   O track tem dois grupos idênticos; deslocar -50% fecha o loop sem salto. */
+.reasons-marquee {
+  margin-inline: calc(50% - 50vw);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.reasons-track { display: flex; width: max-content; animation: marquee var(--marquee-dur, 40s) linear infinite; }
+.reasons-group { display: flex; gap: .875rem; padding-right: .875rem; padding-block: .25rem; }
+.reason-tag {
+  flex-shrink: 0; white-space: nowrap;
+  padding: .75rem 1.5rem; border-radius: 9999px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+  color: rgba(255,255,255,.85); font-size: .9375rem;
+  transition: background .4s ease, border-color .4s ease, color .4s ease;
+}
+@media (hover: hover) {
+  .reasons-marquee:hover .reasons-track { animation-play-state: paused; }
+  .reason-tag:hover { background: rgba(212,163,115,.2); border-color: rgba(212,163,115,.5); color: #fff; }
+}
+/* Sem movimento: os motivos voltam a ser uma lista centralizada que quebra linha */
+.reasons-marquee.is-static { margin-inline: 0; -webkit-mask-image: none; mask-image: none; }
+.reasons-marquee.is-static .reasons-track { width: auto; animation: none; }
+.reasons-marquee.is-static .reasons-group { flex-wrap: wrap; justify-content: center; padding-right: 0; }
+.reasons-marquee.is-static .reason-tag { white-space: normal; }
 
 /* === BENEFITS === */
 .benefits { position: relative; padding: 8rem 1.5rem; overflow: hidden; background: linear-gradient(180deg, #82927E 0%, #B9C2B2 40%, #FAF3E0 100%); }
 .benefits-inner { max-width: 72rem; margin: 0 auto; position: relative; z-index: 10; }
-.benefits-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
-.benefit-card { display: flex; flex-direction: column; background: rgba(253,251,247,.4); border: 1px solid rgba(46,94,78,.1); border-radius: 2rem; padding: 2rem; transition: all .5s ease; }
-.benefit-card:hover { transform: scale(1.03); box-shadow: 0 25px 50px -12px rgba(0,0,0,.25); border-color: rgba(46,94,78,.2); }
+/* Abaixo de 768px: carrossel horizontal. O trilho sangra até a borda da tela,
+   mas o primeiro card fica alinhado ao conteúdo (padding = metade da sobra da tela).
+   A partir de 768px vira grade (ver RESPONSIVE). */
+.benefits-track {
+  --edge: max(1.5rem, calc(50vw - 36rem));
+  display: flex; gap: 1.5rem;
+  margin-inline: calc(50% - 50vw);
+  padding: 1rem var(--edge) 2.5rem;
+  scroll-padding-inline: var(--edge);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.benefits-track::-webkit-scrollbar { display: none; }
+.benefits-track:focus-visible { outline: 2px solid var(--forest); outline-offset: -2px; border-radius: 1rem; }
+.benefits-track.dragging { scroll-snap-type: none; scroll-behavior: auto; cursor: grabbing; user-select: none; }
+@media (hover: hover) and (pointer: fine) and (max-width: 767px) { .benefits-track { cursor: grab; } }
+.benefit-card {
+  flex: 0 0 auto; width: min(80vw, 20rem);
+  scroll-snap-align: start;
+  display: flex; flex-direction: column; background: rgba(253,251,247,.4); border: 1px solid rgba(46,94,78,.1); border-radius: 2rem; padding: 2rem;
+  transition: transform .5s var(--ease-out), box-shadow .5s ease, border-color .5s ease, background .5s ease;
+}
+.benefit-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -16px rgba(15,23,19,.3); border-color: rgba(46,94,78,.2); background: rgba(253,251,247,.65); }
+.carousel-controls { display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin-top: .5rem; }
+.carousel-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 3rem; height: 3rem; border-radius: 50%;
+  border: 1px solid rgba(46,94,78,.3); color: var(--forest);
+  transition: background .4s ease, border-color .4s ease, color .4s ease, opacity .4s ease;
+}
+.carousel-btn:hover:not(:disabled) { background: var(--forest); border-color: var(--forest); color: #fff; }
+.carousel-btn:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+.carousel-btn:disabled { opacity: .3; cursor: default; }
+.carousel-progress { position: relative; width: min(12rem, 40vw); height: 2px; border-radius: 2px; background: rgba(46,94,78,.15); overflow: hidden; }
+.carousel-progress-bar { position: absolute; top: 0; bottom: 0; left: 0; width: 30%; border-radius: 2px; background: var(--forest); transition: left .2s ease-out, width .2s ease-out; }
 .benefit-icon { width: 3.5rem; height: 3.5rem; border-radius: 1rem; background: rgba(46,94,78,.1); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; transition: all .5s ease; }
 .benefit-card:hover .benefit-icon { background: rgba(46,94,78,.15); transform: scale(1.1); }
 .benefit-icon svg { width: 1.75rem; height: 1.75rem; color: var(--forest); }
@@ -283,7 +393,15 @@ img { display: block; max-width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hidden-word { animation: none; }
+  html { scroll-behavior: auto; }
+  .hidden-word, .floating-shape, .about-shape, .psychoanalysis-shape,
+  .contact-shape-1, .contact-shape-2, .scroll-indicator svg { animation: none; }
+  .hero-label, .hero-title, .hero-subtitle, .hero-ctas, .hero-note, .scroll-indicator { animation: none; opacity: 1; }
+  .reveal, .reveal-words .w, .reveal-group:not(.in-view) > * { opacity: 1; transform: none; filter: none; transition: none; }
+  .reveal-group.in-view > * { animation: none; }
+  .benefits-track { scroll-behavior: auto; }
+  .mobile-menu, .mobile-menu.open { clip-path: none; transition: none; }
+  .mobile-link, .mobile-menu.open .mobile-link, .mobile-close, .mobile-menu-logo { opacity: 1; transform: none; filter: none; transition: none; }
   .wa-float, .wa-float-label { transition: none; }
 }
 
@@ -291,16 +409,24 @@ img { display: block; max-width: 100%; }
 @media (min-width: 640px) {
   .hero-ctas { flex-direction: row; }
   .session-grid { grid-template-columns: repeat(2, 1fr); }
-  .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+  .benefit-card { width: 21rem; }
   .contact-info { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 1rem 2.5rem; }
   .contact-footer { flex-direction: row; }
 }
 @media (min-width: 768px) {
   .navbar-toggle { display: none; }
   .about-grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
+  /* "Por onde começar" deixa de ser carrossel e vira grade */
+  .benefits-track {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    margin-inline: 0; padding: 0;
+    overflow: visible; scroll-snap-type: none;
+  }
+  .benefit-card { width: auto; }
+  .carousel-controls { display: none; }
 }
 @media (min-width: 1024px) {
-  .benefits-grid { grid-template-columns: repeat(3, 1fr); }
+  .benefits-track { grid-template-columns: repeat(3, 1fr); }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   .navbar-links { gap: 1.25rem; }

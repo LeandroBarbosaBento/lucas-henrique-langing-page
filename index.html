@@ -26,15 +26,16 @@
         <a href="#duvidas" class="navbar-link">Dúvidas</a>
         <a href="#contato" class="navbar-link">Contato</a>
       </div>
-      <button class="navbar-toggle" id="navToggle" aria-label="Abrir menu">
+      <button class="navbar-toggle" id="navToggle" aria-label="Abrir menu" aria-controls="mobileMenu" aria-expanded="false">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
   </nav>
 
   <!-- ============ MOBILE MENU ============ -->
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <div class="mobile-menu-header">
+      <span class="mobile-menu-logo">Lucas Santos</span>
       <button class="mobile-close" id="mobileClose" aria-label="Fechar menu">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -82,20 +83,20 @@
 
   <!-- ============ QUESTION BAND 1 ============ -->
   <div class="question-band">
-    <p class="question-band-text reveal">O que você anda repetindo<br>sem saber por quê?</p>
+    <p class="question-band-text reveal-words">O que você anda repetindo<br>sem saber por quê?</p>
   </div>
 
   <!-- ============ ABOUT ============ -->
   <section id="sobre" class="about">
     <div class="about-shape"></div>
     <div class="about-grid">
-      <div class="about-text reveal">
+      <div class="about-text reveal reveal--left">
         <p class="section-label">O Encontro</p>
         <h2 class="about-title">Uma pergunta que<br>vem de longe.</h2>
         <p>Cheguei à psicologia por acidente. Queria cursar História, e a vida me levou por outro caminho. Mas a pergunta que me trouxe até aqui é mais antiga que a escolha do curso: desde criança eu quis entender o porquê das coisas, da vida, do pensamento, de existir. A psicologia acabou sendo o lugar onde essa curiosidade pôde virar ofício.</p>
         <p>A psicanálise veio como o lugar onde essa pergunta podia ir mais longe: o que está por trás do que a gente faz, o que se repete sem que a gente saiba por quê.</p>
         <p>Sou Lucas Santos, psicólogo clínico com orientação psicanalítica, e atendo desde 2023. Recebo adultos e idosos, presencialmente em Natal e online, inclusive brasileiros que vivem fora do país. Não trabalho com conselhos nem com fórmulas. Trabalho com a sua palavra.</p>
-        <div class="about-stats">
+        <div class="about-stats reveal-group">
           <div class="about-stat">
             <span class="num">Clínica</span>
             <span class="label">desde 2023</span>
@@ -106,7 +107,7 @@
           </div>
         </div>
       </div>
-      <div class="about-portrait-wrap reveal" data-delay="2">
+      <div class="about-portrait-wrap reveal reveal--right" data-delay="2">
         <div class="about-portrait-glow"></div>
         <picture>
           <source type="image/webp" srcset="assets/img/lucas-santos-800.webp 800w, assets/img/lucas-santos-1200.webp 1200w" sizes="(min-width: 768px) 448px, min(448px, calc(100vw - 48px))">
@@ -128,23 +129,23 @@
         <p class="psychoanalysis-source">Freud, <cite>Conferências introdutórias sobre psicanálise</cite> (1916-1917).</p>
       </div>
 
-      <div class="session-grid">
-        <div class="session-card reveal" data-delay="1">
+      <div class="session-grid reveal-group">
+        <div class="session-card">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <h3>Presencial</h3>
           <p>Em Natal, em salas de clínicas diferentes. O local depende do dia e do horário combinados e da minha disponibilidade, e eu te informo na mesma mensagem em que combinamos a sessão.</p>
         </div>
-        <div class="session-card reveal" data-delay="2">
+        <div class="session-card">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
           <h3>Online</h3>
           <p>Por vídeo, com a mesma escuta e presença, de qualquer lugar do Brasil.</p>
         </div>
-        <div class="session-card reveal" data-delay="3">
+        <div class="session-card">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <h3>Fora do Brasil</h3>
           <p>Para brasileiros que vivem no exterior. Combino um horário que fique bom para os dois fusos.</p>
         </div>
-        <div class="session-card reveal" data-delay="4">
+        <div class="session-card">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           <h3>Frequência</h3>
           <p>Combinada em conjunto, conforme o momento e o percurso de cada pessoa.</p>
@@ -154,13 +155,18 @@
       <div class="reasons reveal">
         <h3 class="reasons-title">Por que procurar psicanálise?</h3>
         <p class="reasons-subtitle">Não é preciso estar em crise, nem saber o que dizer. Muita gente chega só porque algo mudou, ou precisa mudar.</p>
-        <div class="reasons-tags">
-          <span class="reason-tag">Um fim que ficou sem lugar</span>
-          <span class="reason-tag">Algo que servia e deixou de servir</span>
-          <span class="reason-tag">Uma repetição que você já reconhece</span>
-          <span class="reason-tag">Uma decisão que pesa</span>
-          <span class="reason-tag">Falta de palavra para o que se vive</span>
-          <span class="reason-tag">A sensação de que é hora</span>
+        <!-- Faixa em movimento: o landing.js duplica os motivos para o loop ficar contínuo -->
+        <div class="reasons-marquee" id="reasonsMarquee">
+          <div class="reasons-track">
+            <div class="reasons-group">
+              <span class="reason-tag">Um fim que ficou sem lugar</span>
+              <span class="reason-tag">Algo que servia e deixou de servir</span>
+              <span class="reason-tag">Uma repetição que você já reconhece</span>
+              <span class="reason-tag">Uma decisão que pesa</span>
+              <span class="reason-tag">Falta de palavra para o que se vive</span>
+              <span class="reason-tag">A sensação de que é hora</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -174,8 +180,8 @@
         <h2 class="section-title section-title--dark">Por onde você<br>quer começar?</h2>
         <p class="section-subtitle">Se algum destes temas fala de você, toque e conte em uma frase. Se nenhum, o último serve.</p>
       </div>
-      <div class="benefits-grid">
-        <div class="benefit-card reveal" data-delay="1">
+      <div class="benefits-track reveal-group" id="benefitsTrack" tabindex="0" role="region" aria-label="Temas para começar. Role para o lado para ver mais.">
+        <div class="benefit-card">
           <div class="benefit-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
@@ -183,7 +189,7 @@
           <p>Escolhas que se repetem, relações que acabam ou que não acabam, o que se espera do outro.</p>
           <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20relacionamentos." target="_blank" rel="noopener noreferrer" class="benefit-cta" aria-label="Quero falar sobre relacionamentos (abre o WhatsApp)">Quero falar sobre isso</a>
         </div>
-        <div class="benefit-card reveal" data-delay="2">
+        <div class="benefit-card">
           <div class="benefit-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </div>
@@ -191,7 +197,7 @@
           <p>Duvidar do próprio valor, perder o sentido do que antes movia, seguir funcionando por fora.</p>
           <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20depress%C3%A3o%20e%20autoestima." target="_blank" rel="noopener noreferrer" class="benefit-cta" aria-label="Quero falar sobre depressão e autoestima (abre o WhatsApp)">Quero falar sobre isso</a>
         </div>
-        <div class="benefit-card reveal" data-delay="3">
+        <div class="benefit-card">
           <div class="benefit-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           </div>
@@ -199,7 +205,7 @@
           <p>Morar longe também é perder algo, a língua, o jeito de ser entendido, o lugar que era seu.</p>
           <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20viver%20fora%20do%20Brasil." target="_blank" rel="noopener noreferrer" class="benefit-cta" aria-label="Quero falar sobre viver fora do Brasil (abre o WhatsApp)">Quero falar sobre isso</a>
         </div>
-        <div class="benefit-card reveal" data-delay="1">
+        <div class="benefit-card">
           <div class="benefit-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 3 2 4.5 0"/><path d="M3 18c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 3 2 4.5 0"/></svg>
           </div>
@@ -207,7 +213,7 @@
           <p>Um luto, uma separação, uma fase que acabou e deixou algo sem lugar.</p>
           <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20perdas%20e%20fins." target="_blank" rel="noopener noreferrer" class="benefit-cta" aria-label="Quero falar sobre perdas e fins (abre o WhatsApp)">Quero falar sobre isso</a>
         </div>
-        <div class="benefit-card reveal" data-delay="2">
+        <div class="benefit-card">
           <div class="benefit-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           </div>
@@ -215,7 +221,7 @@
           <p>Sexualidade e identidade, o que se diz e o que se cala em casa, no trabalho, em si. Escuta sem pressa de classificar.</p>
           <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20queria%20conversar%20sobre%20quest%C3%B5es%20LGBTQIAPN%2B." target="_blank" rel="noopener noreferrer" class="benefit-cta" aria-label="Quero falar sobre questões LGBTQIAPN+ (abre o WhatsApp)">Quero falar sobre isso</a>
         </div>
-        <div class="benefit-card reveal" data-delay="3">
+        <div class="benefit-card">
           <div class="benefit-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><line x1="8.5" y1="11.5" x2="8.51" y2="11.5"/><line x1="12" y1="11.5" x2="12.01" y2="11.5"/><line x1="15.5" y1="11.5" x2="15.51" y2="11.5"/></svg>
           </div>
@@ -223,6 +229,15 @@
           <p>Algo mudou, algo incomoda e ainda não há palavra. Pode começar assim.</p>
           <a href="https://wa.me/5584920013718?text=Ol%C3%A1%2C%20Lucas.%20Vi%20o%20site%20e%20ainda%20n%C3%A3o%20sei%20bem%20como%20dizer%20o%20que%20estou%20sentindo." target="_blank" rel="noopener noreferrer" class="benefit-cta" aria-label="Quero falar sobre algo que ainda não tem nome (abre o WhatsApp)">Quero falar sobre isso</a>
         </div>
+      </div>
+      <div class="carousel-controls reveal" data-delay="3">
+        <button class="carousel-btn" id="benefitsPrev" aria-label="Temas anteriores" aria-controls="benefitsTrack">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <div class="carousel-progress" aria-hidden="true"><span class="carousel-progress-bar" id="benefitsProgress"></span></div>
+        <button class="carousel-btn" id="benefitsNext" aria-label="Próximos temas" aria-controls="benefitsTrack">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
       </div>
     </div>
   </section>
@@ -234,7 +249,7 @@
         <p class="section-label section-label--dark">Dúvidas Frequentes</p>
         <h2 class="section-title section-title--dark">Perguntas que<br>talvez você tenha.</h2>
       </div>
-      <div class="faq-list">
+      <div class="faq-list reveal-group">
         <div class="faq-item open">
           <button class="faq-question">
             <span>Preciso saber o que dizer?</span>
@@ -305,7 +320,7 @@
 
   <!-- ============ QUESTION BAND 2 ============ -->
   <div class="question-band question-band--light">
-    <p class="question-band-text reveal">O que você já sabe, mas ainda<br>não disse em voz alta?</p>
+    <p class="question-band-text reveal-words">O que você já sabe, mas ainda<br>não disse em voz alta?</p>
   </div>
 
   <!-- ============ CONTACT ============ -->

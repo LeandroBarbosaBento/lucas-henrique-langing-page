@@ -10,7 +10,8 @@ navegador.
 index.html    estrutura e conteúdo
 style.css     todo o design (variáveis, layout, animações, responsivo)
 landing.js    palavras ocultas + luz do cursor, navbar, menu, FAQ,
-              revelações no scroll, WhatsApp flutuante
+              entradas no scroll, faixa de motivos, carrossel,
+              WhatsApp flutuante
 assets/img/   retrato em 800 e 1200 px (WebP + JPG de fallback)
 ```
 
@@ -96,12 +97,38 @@ Essa lógica fica em `navbarScroll` no [landing.js](landing.js).
   sequência, com desfoque se dissipando (`fade-in-up`).
 - **Formas flutuantes**: manchas desfocadas que respiram ao fundo do herói,
   do "Sobre", da "Psicanálise" e do contato.
-- **Revelação no scroll**: os elementos `.reveal` surgem desfocados e entram
-  em foco ao aparecer na tela (`IntersectionObserver`), com atraso escalonado
-  por `data-delay`.
+- **Entradas no scroll** (`IntersectionObserver`). Todas usam a mesma curva
+  de desaceleração (`--ease-out`) e saem de um leve desfoque:
+  - `.reveal`: o bloco sobe e entra em foco. `data-delay` (1–5) atrasa a
+    entrada.
+  - `.reveal--left` / `.reveal--right`: entra pela lateral. No "Sobre", o
+    texto vem da esquerda e o retrato da direita.
+  - `.reveal-group`: os filhos entram um a um (cards de atendimento, cards de
+    temas, números do "Sobre", perguntas do FAQ). Essa entrada usa
+    `animation`, e não `transition`, para não atrasar o hover dos cards.
+  - `.reveal-words`: as duas frases de transição aparecem palavra por
+    palavra.
+- **Motivos em faixa**: em "Por que procurar psicanálise?", os motivos correm
+  da direita para a esquerda em loop contínuo, ocupando a largura da tela,
+  com as bordas esmaecendo. O JS repete os motivos até cobrir a tela e
+  duplica o conjunto, então o loop não tem emenda em nenhuma largura. A
+  velocidade (`SPEED`, em px/s) fica em `reasonsMarquee` no
+  [landing.js](landing.js). Em telas com mouse, a faixa pausa com o cursor em
+  cima.
+- **Carrossel "Por onde começar" (só no mobile, abaixo de 768 px)**: os cards
+  rolam na horizontal com encaixe (`scroll-snap`). O trilho vai até a borda
+  da tela, mas o primeiro card fica alinhado ao conteúdo, e o card seguinte
+  aparece cortado na borda, mostrando que dá para rolar. Funciona com toque,
+  setas na tela, setas do teclado (com o trilho em foco) e arrastando com o
+  mouse. Uma barra mostra a posição. A partir de 768 px, os cards viram uma
+  grade de 2 colunas (3 a partir de 1024 px) e as setas somem.
+- **Menu mobile**: abre como um círculo de luz que nasce do botão do menu e
+  toma a tela (`clip-path`). Em seguida, o nome, o botão de fechar e os links
+  entram em sequência. Fecha com o X, com `Esc` ou ao tocar num link, e trava
+  a rolagem da página enquanto está aberto.
 - **Hover**: os botões preenchem do centro para fora, os cards de "Por onde
-  começar" crescem levemente e ganham sombra, e a seta do "Voltar ao topo"
-  gira.
+  começar" sobem levemente e ganham sombra, os motivos ganham tom de areia e
+  a seta do "Voltar ao topo" gira.
 - **FAQ**: acordeão de um item aberto por vez. A resposta abre com transição
   de altura e sai do desfoque.
 
@@ -116,12 +143,15 @@ Essa lógica fica em `navbarScroll` no [landing.js](landing.js).
 
 ## Responsivo e acessibilidade
 
-- Coluna única no celular. A partir de 640 px, os cards passam para 2
-  colunas, e a partir de 1024 px "Por onde começar" usa 3.
-- Abaixo de 768 px, os links da navbar dão lugar a um menu de tela cheia.
-- Com `prefers-reduced-motion`, a deriva e o empurrão das palavras e as
-  transições do WhatsApp flutuante ficam desligados. As outras animações de
-  entrada continuam ativas.
+- Coluna única no celular. A partir de 640 px, os cards de atendimento
+  passam para 2 colunas. "Por onde começar" é carrossel abaixo de 768 px e
+  grade a partir daí (2 colunas, 3 a partir de 1024 px).
+- Abaixo de 768 px, os links da navbar dão lugar a um menu de tela cheia, com
+  `aria-expanded` no botão e foco levado para dentro e de volta.
+- Com `prefers-reduced-motion`, tudo fica estático e visível: sem entradas,
+  sem formas flutuantes, sem deriva das palavras e sem a animação do menu. Os
+  motivos voltam a ser uma lista centralizada que quebra linha, e o carrossel
+  rola sem animação.
 - A luz das palavras depende do cursor. No toque, as palavras continuam
   presentes, mas ficam praticamente invisíveis.
 - Para quem está em crise, o FAQ indica o CVV (188) e o SAMU (192).
