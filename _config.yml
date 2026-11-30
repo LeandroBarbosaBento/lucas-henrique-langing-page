@@ -4,3 +4,4 @@
 exclude:
   - README.md
   - prompt.md
+  - v2/README.md
