@@ -24,7 +24,9 @@
   let scrollDirty = true;
   const pointer = { x: vw / 2, y: vh / 2, inside: false };
 
-  /* ---------- Palavras ocultas: o que ainda não tem nome ---------- */
+  /* ---------- Palavras ocultas: o que ainda não tem nome ----------
+     Uma página pode trazer as suas em data-words="a,b,c" no #wordsBase:
+     elas ocupam as mesmas posições e tamanhos da lista abaixo. */
   const HIDDEN_WORDS = [
     { t: 'inconsciente',  x: 6,  y: 14, s: 1.9 },
     { t: 'desejo',        x: 74, y: 11, s: 1.6 },
@@ -136,8 +138,10 @@
   }, { rootMargin: '0px 0px -12% 0px', threshold: 0.15 });
   [...$$('[data-split]'), ...revealEls].forEach(el => { if (el !== heroTitle) io.observe(el); });
 
-  // O título do herói entra quando a abertura (o "olho") termina de abrir
-  setTimeout(() => heroTitle && heroTitle.classList.add('is-in'), RM ? 0 : 1150);
+  // O título do herói entra quando a abertura (o "olho") termina de abrir;
+  // nas páginas de tema não há abertura, então ele entra quase em seguida.
+  const HAS_INTRO = !!$('.intro');
+  setTimeout(() => heroTitle && heroTitle.classList.add('is-in'), RM ? 0 : (HAS_INTRO ? 1150 : 250));
 
   /* ---------- Herói: palavras ocultas + lanterna ---------- */
   const hero = $('.hero');
@@ -145,6 +149,10 @@
   const wordsLit = $('#wordsLit');
   const rand = (a, b) => a + Math.random() * (b - a);
 
+  if (wordsBase && wordsBase.dataset.words) {
+    wordsBase.dataset.words.split(',').map(t => t.trim()).filter(Boolean)
+      .forEach((t, i) => { if (HIDDEN_WORDS[i]) HIDDEN_WORDS[i].t = t; });
+  }
   const hiddenNodes = HIDDEN_WORDS.map(w => {
     const vars = {
       '--dx': rand(-16, 16).toFixed(1) + 'px',
@@ -287,7 +295,7 @@
   /* ---------- Retrato: vem à luz com a rolagem; o cursor é uma lâmpada ---------- */
   const portrait = $('#portrait');
   const pLight = { x: 55, y: 32, tx: 55, ty: 32, hover: 0, thover: 0 };
-  if (FINE) {
+  if (FINE && portrait) {
     portrait.addEventListener('pointerenter', () => { pLight.thover = 1; });
     portrait.addEventListener('pointerleave', () => { pLight.thover = 0; pLight.tx = 55; pLight.ty = 32; });
     portrait.addEventListener('pointermove', e => {
@@ -297,6 +305,7 @@
     });
   }
   function updatePortrait() {
+    if (!portrait) return;
     const r = portrait.getBoundingClientRect();
     if (r.bottom < -200 || r.top > vh + 200) return;
     const p = RM ? 1 : easeInOut(clamp((vh - r.top) / (vh * 0.95), 0, 1));
@@ -553,7 +562,7 @@
   });
 
   /* ---------- Voltar à noite ---------- */
-  $('#toTop').addEventListener('click', () => {
+  $('#toTop')?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
     $('.nav-logo').focus({ preventScroll: true });
   });

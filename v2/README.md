@@ -12,6 +12,7 @@ v2/style.css    tokens, layout, animações, hover, responsivo
 v2/main.js      tudo o que depende de tempo, cursor ou rolagem
 v2/README.md    este arquivo (excluído do Pages pelo _config.yml)
 v2/grain.svg    textura de grão
+v2/paginas/     as 5 páginas de tema, versão v2 (uma pasta por tema)
 ```
 
 As imagens e os ícones vêm da raiz (`../assets/img/…`, `../favicon.ico`),
@@ -301,15 +302,80 @@ Mesma mecânica da pergunta 1, mas cada palavra também **sai do desfoque**
   - Se a URL já tiver aparecido no Google, use **Remoções** no Search
     Console para tirá-la mais rápido.
 
+### Nada da v2 no Google
+
+- **Todo HTML da v2** (a home e as 5 páginas de tema) tem
+  `<meta name="robots" content="noindex, nofollow, noarchive">`.
+- **As páginas de tema da v2 não têm `canonical`, `og:url` nem dados
+  estruturados.** O conteúdo é o mesmo das páginas públicas, e elas não
+  devem competir com elas.
+- **Nada aponta para a v2**: nenhuma página pública tem link para `/v2/`, e
+  ela não está no `sitemap.xml`.
+- **No `robots.txt`**, só os arquivos que não são páginas ficam bloqueados
+  (`/v2/*.svg`, `*.js` e `*.css`; a textura `.svg` poderia aparecer no
+  Google Imagens). As páginas HTML **não** podem ser bloqueadas, senão o
+  Google não consegue lê-las para ver o `noindex`, e a URL pode aparecer
+  mesmo assim se alguém publicar o link.
+- O `v2/README.md` fica fora do site pelo `_config.yml`.
+
+### Páginas de tema (`v2/paginas`)
+
+Os mesmos 5 temas de `/paginas` (texto, perguntas e mensagem pronta do
+WhatsApp), mas desenhados com a **linguagem da home da v2**, e não como
+cópias das páginas públicas:
+
+```
+v2/paginas/tema.css          o que é só das páginas de tema (carregado depois de v2/style.css)
+v2/paginas/<tema>/index.html uma página por tema
+```
+
+Cada página usa `v2/style.css` e `v2/main.js`, os mesmos da home. O script
+ignora o que não existe na página (o retrato, por exemplo).
+
+| Momento | Na página de tema |
+|---|---|
+| Noite (herói) | Lanterna, poeira de luz e **palavras ocultas do próprio tema** (`data-words` no `#wordsBase`; no luto: saudade, ausência, despedida…). Título entrando palavra por palavra e botão magnético. Sem a abertura do "olho", que fica só na home. |
+| Pergunta | A pergunta do tema ("O que ficou quando aquilo acabou?") acende com a rolagem. |
+| 01 · Escuta | Título e texto lado a lado. "O que costuma trazer alguém" vira as **duas faixas em sentidos opostos** da home, que aceleram com a rolagem. |
+| 02 · Desvelar | Como a análise trabalha. No luto, a citação de Freud acende palavra por palavra. |
+| 03 · Aurora | "Como funciona o atendimento": cartão do Lucas (foto quadrada de cantos arredondados) e os **cards com a luz que segue o cursor**. |
+| 04 · Amanhecer | O dia nasce no fundo (sálvia → oliva → alabastro → creme). FAQ com o acordeão da home. |
+| 05 · Despertar | **O sol nasce e é o botão do WhatsApp.** Embaixo, os outros temas e "Voltar à noite". |
+
+Tem também o relógio da noite com os capítulos próprios da página, o cursor
+personalizado, o WhatsApp flutuante e o **menu em tela cheia com os 5
+temas**, com o atual em itálico.
+
+Na home da v2, em "Por onde começar", **a linha inteira de cada tema leva à
+página do tema**: um link "esticado" (`.topic-link`) cobre a linha, e o
+cursor mostra "Ler". **O círculo à direita** (`.topic-go.topic-wa`, acima do
+link esticado) tem o ícone do WhatsApp e abre a conversa com a mensagem
+pronta do tema. "Ainda não tem nome", que não tem página, abre o WhatsApp
+pela linha toda. Os temas também aparecem no **menu em tela cheia**
+(`.menu-topics`) e na seção de contato.
+
+**Ao editar o texto de um tema**, mude nas duas versões: em
+`paginas/<tema>/` e em `v2/paginas/<tema>/`.
+
 ### Para promover o v2 a site principal
-1. Mova `index.html`, `style.css` e `main.js` do `v2/` para a raiz
+1. Mova `index.html`, `style.css`, `main.js` e `grain.svg` do `v2/` para
+   a raiz
    (substituindo os da v1, ou guardando a v1 numa pasta `v1/`).
 2. Troque os caminhos `../assets/`, `../favicon…` e `../apple-touch-icon.png`
    por `assets/`, `favicon…` e `apple-touch-icon.png`.
 3. Troque `noindex, nofollow, noarchive` por
    `index, follow, max-image-preview:large` e volte a pôr
    `<link rel="canonical" href="https://psicologo-lucas.com/">`.
-4. Se quiser o JSON-LD completo, copie do `index.html` da v1 os blocos
+4. Para as páginas de tema, escolha um dos dois caminhos:
+   - **ficar com o visual da v2**: troque as páginas de `/paginas/<tema>/`
+     pelas de `v2/paginas/<tema>/`. Depois ajuste os caminhos: as páginas
+     sobem um nível, então `../../../assets/` e `../../../favicon…` viram
+     `../../assets/` e `../../favicon…`, e `../../style.css`, `../tema.css` e
+     `../../main.js` passam a apontar para os arquivos da raiz. Por fim, troque o `noindex` por `index, follow` e
+     traga de volta `canonical`, `og:url` e o JSON-LD das páginas atuais;
+   - **ficar com as páginas simples**: apague `v2/paginas/`.
+5. No `robots.txt`, remova as linhas `Disallow: /v2/...`.
+6. Se quiser o JSON-LD completo, copie do `index.html` da v1 os blocos
    `ProfessionalService` e `WebSite`.
 
 ---
