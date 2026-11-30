@@ -1,0 +1,6 @@
+# Configuração do GitHub Pages (Jekyll).
+# Sem isto, o GitHub Pages publica os .md como páginas (/README.html, /prompt.html),
+# que o Google pode indexar. O site é só o index.html e seus arquivos.
+exclude:
+  - README.md
+  - prompt.md

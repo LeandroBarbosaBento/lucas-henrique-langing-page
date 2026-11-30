@@ -13,7 +13,13 @@ landing.js    palavras ocultas + luz do cursor, navbar, menu, FAQ,
               entradas no scroll, faixa de motivos, carrossel,
               WhatsApp flutuante
 assets/img/   retrato em 800 e 1200 px (WebP + JPG de fallback)
+assets/og-image.jpg   miniatura de compartilhamento (WhatsApp etc.)
+favicon.ico, favicon-48.png, apple-touch-icon.png   ícones
+robots.txt, sitemap.xml   para buscadores
+_config.yml   impede o GitHub Pages de publicar os .md como páginas
 ```
+
+Publicado no GitHub Pages em **https://psicologo-lucas.com** (ver `CNAME`).
 
 ---
 
@@ -156,6 +162,37 @@ Essa lógica fica em `navbarScroll` no [landing.js](landing.js).
   presentes, mas ficam praticamente invisíveis.
 - Para quem está em crise, o FAQ indica o CVV (188) e o SAMU (192).
 
+## SEO e compartilhamento
+
+- **Título e descrição**: começam pelo que as pessoas buscam ("Psicólogo em
+  Natal e online") e cabem no limite exibido pelo Google (cerca de 60 e 155
+  caracteres).
+- **`<h1>`**: inclui o rótulo "Psicólogo clínico · Natal, RN" junto da frase
+  do herói, para que a profissão e a cidade façam parte do título principal.
+  O visual não muda.
+- **Miniatura no WhatsApp**: tags Open Graph (`og:*`) e Twitter Card
+  apontando para `assets/og-image.jpg` (1200×630, cerca de 60 KB, abaixo do
+  limite de cerca de 300 KB do WhatsApp). As URLs são absolutas, em https,
+  como o WhatsApp exige.
+- **Dados estruturados** (JSON-LD no `<head>`): `Person` (Lucas, CRP, áreas,
+  Instagram), `ProfessionalService` (atendimento em Natal, online e no
+  exterior), `WebSite` e `FAQPage` com as 7 perguntas da página.
+- **Outros**: `canonical`, `robots`, `theme-color`, favicon (incluindo o de
+  48 px que o Google mostra nos resultados), ícone para iPhone,
+  `robots.txt`, `sitemap.xml` com a foto e um `<main>` envolvendo o
+  conteúdo.
+
+**Depois de publicar:**
+1. Teste a prévia em https://developers.facebook.com/tools/debug/. O
+   WhatsApp usa os mesmos dados, e "Scrape Again" força a atualização.
+2. O WhatsApp guarda a prévia de um link em cache. Se ela aparecer antiga,
+   teste com `https://psicologo-lucas.com/?v=2`.
+3. Cadastre o site no [Google Search Console](https://search.google.com/search-console)
+   e envie o `sitemap.xml`. Os dados estruturados podem ser validados em
+   https://search.google.com/test/rich-results.
+4. O que mais pesa para busca local ("psicólogo em Natal") é um **Perfil
+   da Empresa no Google** (Google Maps) apontando para este site.
+
 ---
 
 ## Onde trocar os dados
@@ -165,8 +202,18 @@ Não existe mais objeto central de configuração, então tudo fica direto no
 
 - **WhatsApp**: o número `5584920013718` aparece em 9 links `wa.me` (herói,
   6 temas, contato e botão flutuante), cada um com seu próprio `?text=`. Para
-  trocar o número, faça uma busca e substituição no arquivo.
-- **E-mail, Instagram, CRP, cidade**: no bloco `CONTACT` e no rodapé.
+  trocar o número, faça uma busca e substituição no arquivo. Atualize também
+  o `telephone` no JSON-LD do `<head>` (formato `+55-84-...`).
+- **E-mail, Instagram, CRP, cidade**: no bloco `CONTACT` e no rodapé, e
+  também no JSON-LD do `<head>`.
+- **FAQ**: se mudar uma pergunta ou resposta na página, mude igual no
+  `FAQPage` do JSON-LD. O Google exige que os dados estruturados
+  correspondam ao que está visível na página.
+- **Domínio**: se mudar o `CNAME`, troque `psicologo-lucas.com` no `<head>`
+  (canonical, `og:*`, `twitter:*`, JSON-LD), no `robots.txt` e no
+  `sitemap.xml`.
+- **Miniatura de compartilhamento**: substitua `assets/og-image.jpg` por
+  outra imagem de 1200×630, de preferência com menos de 300 KB.
 - **Foto**: `assets/img/lucas-santos-{800,1200}.{webp,jpg}`. Mantenha os
   quatro arquivos, com proporção próxima de 4:5. O enquadramento é ajustado
   em `.about-portrait` (`object-position`).

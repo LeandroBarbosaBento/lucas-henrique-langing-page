@@ -208,6 +208,8 @@ body.menu-open { overflow: hidden; }
 .mouse-glow { position: absolute; inset: 0; pointer-events: none; }
 
 .hero-content { position: relative; z-index: 10; text-align: center; padding: 0 1.5rem; max-width: 48rem; margin: 0 auto; }
+.hero-heading { font: inherit; }
+.hero-label, .hero-title { display: block; }
 .hero-label { font-size: .875rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: 2rem; opacity: 0; animation: fade-in-up 1.2s ease forwards; }
 .hero-title { font-family: var(--font-heading); font-weight: 500; font-size: clamp(2.75rem, 7vw, 4.75rem); color: #fff; line-height: 1.1; margin-bottom: 2rem; opacity: 0; animation: fade-in-up 1.5s ease forwards; }
 .hero-subtitle { font-size: 1.25rem; color: rgba(255,255,255,.8); max-width: 42rem; margin: 0 auto 3rem; line-height: 1.7; opacity: 0; animation: fade-in-up 1.2s ease forwards; }
