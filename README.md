@@ -195,6 +195,98 @@ Essa lógica fica em `navbarScroll` no [landing.js](landing.js).
 
 ---
 
+## Páginas de temas (`/paginas`)
+
+Uma página por tema de atendimento, para aparecer em buscas mais
+específicas do que "psicólogo em Natal", que é muito concorrida:
+
+| Tema | Endereço | Busca que a página mira |
+|---|---|---|
+| Viver fora do Brasil | `/paginas/psicologo-brasileiro-no-exterior/` | psicólogo brasileiro online no exterior |
+| LGBTQIAPN+ | `/paginas/psicologo-lgbt-natal/` | psicólogo LGBT em Natal / online |
+| Relacionamentos | `/paginas/psicologo-relacionamentos-natal/` | psicólogo para relacionamentos em Natal |
+| Depressão e autoestima | `/paginas/psicologo-depressao-natal/` | psicólogo para depressão em Natal |
+| Luto e perdas | `/paginas/psicologo-luto-natal/` | psicólogo para luto em Natal |
+
+```
+paginas/paginas.css           estilo compartilhado pelas 5 páginas
+paginas/grain.svg             textura de grão (arquivo próprio: o filtro usa
+                              uma referência interna que não funciona embutida
+                              no CSS)
+paginas/<tema>/index.html     uma pasta por tema (o endereço termina em /)
+```
+
+- **Visual**: o conceito da home em pequeno, em três tempos de luz:
+  1. **Herói (noite → verde claro), num elemento só.** Duas camadas de
+     fundo: a noite, de cima até o verde floresta, e embaixo uma faixa de
+     altura fixa (`--dawn`, menor no celular) que vai do floresta ao verde
+     claro `--mist` (`#DCE4D6`), com ~15 paradas. A faixa é medida a partir
+     de baixo, então nunca fica texto sobre ela. Como é tudo um elemento
+     só, não há emenda.
+  2. **1ª seção em verde claro liso**, abrindo com uma pergunta curta em
+     itálico, uma por tema.
+  3. **2ª seção com um degradê longo** do verde claro ao creme. Da 3ª em
+     diante, tudo creme, separado por linhas finas.
+
+  Um grão de filme fixo esconde qualquer banda. No desktop, os títulos ficam
+  à esquerda e o texto à direita. A chamada final fica sobre um brilho
+  dourado, sem bloco escuro. O destaque usa o dourado da v2
+  (`--light: #D9C584`), não a areia laranja. O WhatsApp flutuante fica fixo
+  no canto inferior direito, com a mensagem do tema.
+- **Estrutura igual em todas**: herói, pergunta, texto, "o que costuma
+  trazer alguém", como a análise trabalha com o tema, "Como funciona",
+  perguntas, chamada final e outros temas. Cada uma tem título e descrição próprios (até ~60 e ~155
+  caracteres), H1 com o termo de busca e o botão do WhatsApp com a mesma
+  mensagem pronta do card da home.
+- **O texto de cada página é diferente**, de propósito. Páginas quase iguais
+  trocando só o nome do tema o Google trata como conteúdo duplicado.
+- **SEO**:
+  - título (até ~60 caracteres) e descrição (até ~155) únicos;
+  - `canonical` igual ao `og:url`, Open Graph com `og:image:type` e
+    Twitter Card;
+  - um único H1 com o termo de busca e títulos de seção específicos ("Perguntas
+    sobre terapia para o luto.", e não "Perguntas frequentes.");
+  - entrada no `sitemap.xml`.
+- **Autoria visível**: em "Como funciona o atendimento" há um cartão com
+  foto, nome, CRP e link para "Sobre". Saúde mental é um tema "YMYL", em que
+  o Google pesa quem está por trás do conteúdo. O avatar é um recorte leve
+  (`assets/img/lucas-santos-avatar-240.{webp,jpg}`, ~5 KB).
+- **Dados estruturados (JSON-LD) completos em cada página**: `WebPage`
+  (com `mainEntity`, `primaryImageOfPage` e `dateModified`), `Service` (o
+  tema, com `areaServed` e `provider`), `Person` e `BreadcrumbList`. Os
+  `@id` são os mesmos da home, então o Google entende que é a mesma pessoa e
+  o mesmo site. A home, por sua vez, lista os 5 serviços em
+  `hasOfferCatalog`, cada um com a URL da sua página.
+- **FAQ sem `FAQPage`**: desde 2023 o Google só mostra o FAQ expandido para
+  sites governamentais e de saúde muito conhecidos, então nas páginas de tema
+  isso só daria trabalho de manutenção.
+- **Links internos**: cada card da home tem "Saiba mais", o rodapé da home
+  lista os 5 temas e cada página aponta para as outras 4 e para a home.
+- **Sem JS**: as perguntas usam `<details>`, que abre e fecha nativamente.
+- **Cuidados de ética profissional**: os textos não prometem resultado e
+  não usam "especialista" (título regulado pelo CFP). A página de depressão
+  destaca o CVV, e a do exterior orienta a procurar a emergência local.
+
+**Para criar um tema novo**: copie uma pasta, troque o texto, o `<title>`, a
+`description`, o `canonical`, o `og:url`, os `@id`/URLs do JSON-LD e a
+mensagem do WhatsApp. Depois acrescente o link no card e no rodapé da home,
+em "Outros temas" das outras páginas, no `hasOfferCatalog` do JSON-LD da home
+e no `sitemap.xml`.
+
+**Depois de publicar**: valide uma página em
+https://search.google.com/test/rich-results e https://validator.schema.org/,
+e peça a indexação das 5 URLs no Search Console (Inspeção de URL → Solicitar
+indexação).
+
+### Rótulos com termos de busca na home
+
+Os rótulos das seções (O Encontro, O Desvelar…) agora ficam **dentro do
+`<h2>`** e levam o termo de busca, por exemplo "O Encontro · Psicólogo
+clínico em Natal". O visual não mudou, mas os títulos da página passaram a
+dizer ao Google do que cada seção trata.
+
+---
+
 ## Onde trocar os dados
 
 Não existe mais objeto central de configuração, então tudo fica direto no

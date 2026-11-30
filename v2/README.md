@@ -11,6 +11,7 @@ v2/index.html   estrutura, conteúdo, SEO e dados estruturados
 v2/style.css    tokens, layout, animações, hover, responsivo
 v2/main.js      tudo o que depende de tempo, cursor ou rolagem
 v2/README.md    este arquivo (excluído do Pages pelo _config.yml)
+v2/grain.svg    textura de grão
 ```
 
 As imagens e os ícones vêm da raiz (`../assets/img/…`, `../favicon.ico`),
@@ -129,8 +130,10 @@ trocar o tema da navegação, do cursor e da cor da barra do navegador
   onde a luz entra. Uma moldura de areia deslocada acompanha o arco.
 - **Círculos** para tudo que é ação (botão do herói, setas dos temas, ícones
   do FAQ, sol): a forma do sol se repete nos controles.
-- **Grão de filme** fixo sobre a página (SVG `feTurbulence` em data URI,
-  opacidade 7%), que tira a cara de "digital liso" e dá textura à noite.
+- **Grão de filme** fixo sobre a página (SVG `feTurbulence` em
+  `v2/grain.svg`, opacidade 7%; precisa ser arquivo próprio porque o filtro
+  usa uma referência interna `#n`, que embutida no CSS vira uma requisição
+  quebrada), que tira a cara de "digital liso" e dá textura à noite.
 
 ---
 

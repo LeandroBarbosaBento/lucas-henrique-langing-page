@@ -376,6 +376,25 @@ body.menu-open { overflow: hidden; }
 .back-to-top svg { transition: transform .6s ease; }
 .back-to-top:hover svg { transform: rotate(180deg); }
 
+/* === RÓTULOS DENTRO DOS TÍTULOS ===
+   O rótulo de cada seção fica dentro do <h2> para que os termos de busca
+   ("psicólogo clínico em Natal", "psicanálise presencial e online"…) façam
+   parte do título. O visual é o mesmo de antes. */
+h2 > .section-label { display: block; font-family: var(--font-body); font-weight: 400; font-style: normal; line-height: 1.7; }
+
+/* === "SAIBA MAIS" NOS TEMAS (leva às páginas em /paginas) === */
+.benefit-actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
+.benefit-actions .benefit-cta { margin-top: 0; }
+.benefit-more { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; color: var(--forest); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-underline-offset .3s ease, color .3s ease; }
+.benefit-more:hover { text-underline-offset: 7px; color: var(--night); }
+
+/* === TEMAS NO RODAPÉ === */
+.footer-topics { margin-top: 5rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 1.5rem; font-size: .875rem; }
+.footer-topics-title { width: 100%; text-align: center; font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(46,94,78,.6); }
+.footer-topics a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(46,94,78,.8); text-decoration: underline; text-decoration-color: rgba(46,94,78,.25); text-underline-offset: 4px; transition: color .3s ease, text-decoration-color .3s ease; }
+.footer-topics a:hover { color: var(--forest); text-decoration-color: var(--forest); }
+.footer-topics + .contact-footer { margin-top: 2rem; }
+
 /* === FLOATING WHATSAPP === */
 .wa-float {
   position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 40;
